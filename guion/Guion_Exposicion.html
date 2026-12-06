@@ -125,19 +125,19 @@
 
 <h3>Diapositiva 1 · Portada <span class="meta">(15 s)</span></h3>
 <div class="speech">
-  <p>Buenos días, profesor y compañeros. Somos <b>Piero, Gerald, Sebastián</b> y quien les habla, <b>Jesús Vera</b>, y presentamos <b>LabControl UNI</b>: un programa en C++ orientado a objetos para gestionar el inventario, los préstamos y el mantenimiento de los equipos de un laboratorio.</p>
+  <p>Buenos días, profesor y compañeros. Somos <b>Piero, Gerald, Sebastián</b> y yo, <b>Jesús Vera</b>. <b>Antes de empezar, una pregunta rápida: ¿alguna vez esperaron porque nadie sabía qué equipo del laboratorio estaba libre o quién se lo había llevado?</b> <i>(pausa de 2 segundos, mirar al salón)</i> De eso trata <b>LabControl UNI</b>: un programa en C++ que ayuda a controlar los equipos de un laboratorio.</p>
 </div>
 
 <h3>Diapositiva 2 · El problema <span class="meta">(25 s)</span></h3>
 <div class="speech">
   <span class="acc">Señalar las 3 columnas: Causas · Consecuencias · A quiénes afecta.</span>
-  <p>Cuando un laboratorio controla osciloscopios, multímetros y fuentes en cuadernos, faltan códigos validados, estados claros e historial. Eso provoca pérdida de tiempo al iniciar prácticas, extravíos sin responsable y equipos dañados mezclados con los operativos, afectando al encargado, a los estudiantes y a la gestión académica.</p>
+  <p>Imaginen una práctica con osciloscopios y multímetros donde todo se anota en un cuaderno. <i>(Causas)</i> Se anota a mano, sin códigos, sin saber en qué estado está cada equipo y sin historial. <i>(Consecuencias)</i> Entonces se pierde tiempo buscando uno que funcione, hay equipos prestados sin responsable y los malogrados se mezclan con los buenos. <i>(A quiénes afecta)</i> Eso afecta al encargado, a los estudiantes que esperan y a quienes necesitan datos de qué se usa más. <b>Si ustedes fueran el encargado, ¿cómo sabrían rápido cuál equipo está malogrado?</b></p>
 </div>
 
 <h3>Diapositiva 3 · Objetivo y alcance <span class="meta">(35 s)</span></h3>
 <div class="speech">
-  <p>Nuestro objetivo fue desarrollar un sistema de consola en <b>C++17 estándar</b>, sin dependencias externas ni internet, operado por el <b>encargado del laboratorio</b> para cubrir cinco procesos: <b>equipos, alumnos, préstamos y devoluciones, mantenimiento y reportes</b>, guardando todo en archivos <code>.txt</code>.</p>
-  <p><b>Su importancia</b> está en garantizar trazabilidad inmediata y evitar errores de conteo al validar cada operación. El programa asegura que ningún código se repita, guarda los datos automáticamente en cada cambio, no deja borrar equipos que ya fueron prestados y avisa si falta algún archivo al abrirlo. En esta primera versión no incluimos fechas de entrega, multas ni contraseñas. Ahora le paso la palabra a <b>Piero</b>.</p>
+  <p>Nuestro objetivo fue hacer un programa de consola, sencillo, que <b>no necesita internet ni instalar nada extra</b>. Lo usa el <b>encargado del laboratorio</b> para manejar cinco cosas: equipos, alumnos, préstamos y devoluciones, mantenimiento y reportes, guardando todo en archivos de texto.</p>
+  <p><b>Su importancia</b> es saber al instante qué pasó con cada equipo y evitar errores de conteo. El programa no deja repetir códigos, guarda los datos con cada cambio, no deja borrar equipos que ya se prestaron y avisa si falta algún archivo. En esta primera versión no incluimos fechas de entrega, multas ni contraseñas. Ahora Piero les muestra cómo se usa.</p>
 </div>
 
 <!-- ============ PIERO ============ -->
@@ -145,28 +145,29 @@
 
 <h3>Diapositiva 4 · Menú y módulos <span class="meta">(35 s)</span></h3>
 <div class="speech">
-  <span class="acc">Hacer clic rápido en las opciones 1 → 5 de la consola interactiva.</span>
-  <p>Gracias, Jesús. El encargado opera todo desde un menú principal claro con cinco módulos con submenús, opción <code>6</code> para guardar manualmente y <code>0</code> para salir:</p>
+  <span class="acc">Hacer clic en las opciones 1 → 5 de la consola interactiva, una por una, mientras se explica.</span>
+  <p>Gracias, Jesús. Les muestro el programa tal como lo ve el encargado: <b>un menú con números</b>, como un cajero automático. <i>(Clic en cada opción)</i></p>
   <ol>
-    <li><b>Equipos:</b> registrar, listar todos o disponibles, consultar, modificar nombre y eliminar, validando códigos únicos y bloqueando borrar equipos con historial.</li>
-    <li><b>Estudiantes:</b> padrón de alumnos e historial individual de préstamos.</li>
-    <li><b>Préstamos y devoluciones:</b> solo presta equipos <i>Disponibles</i> y, si vuelve con daño, lo pasa automáticamente a mantenimiento.</li>
-    <li><b>Mantenimiento:</b> registra el paso a <i>Reparado</i> o <i>Irreparable</i> sin tocar equipos prestados ni dados de baja.</li>
-    <li><b>Reportes:</b> calcula disponibilidad y exporta los cuatro <code>.txt</code> de una sola vez.</li>
+    <li><b>1 · Equipos:</b> registrar, listar (todos o solo los disponibles), consultar, cambiar nombre y eliminar, sin repetir códigos y sin borrar equipos con historial.</li>
+    <li><b>2 · Estudiantes:</b> registrar alumnos y ver qué equipos ha pedido cada uno.</li>
+    <li><b>3 · Préstamos:</b> solo presta lo que está disponible; si lo devuelven dañado, pasa solo a mantenimiento.</li>
+    <li><b>4 · Mantenimiento:</b> marcar un equipo como reparado o irreparable.</li>
+    <li><b>5 · Reportes:</b> estadísticas en pantalla y los cuatro archivos de reporte de una sola vez.</li>
   </ol>
+  <p><b>¿Cuál creen que es el módulo más importante para el encargado?</b> <i>(pausa corta)</i> Los cinco trabajan juntos. Además hay un <code>6</code> para guardar manualmente y un <code>0</code> para salir.</p>
 </div>
 
 <h3>Diapositiva 5 · Estados de un equipo <span class="meta">(40 s)</span></h3>
 <div class="speech">
-  <p>Cada equipo del laboratorio solo puede estar en uno de <b>cuatro estados</b>: <i>Disponible</i>, <i>Prestado</i>, <i>En mantenimiento</i> o <i>Fuera de servicio</i>. Veamos cómo cambian paso a paso en el simulador:</p>
+  <p>Piensen en cada equipo como un semáforo con <b>cuatro luces</b>: <i>Disponible</i>, <i>Prestado</i>, <i>En mantenimiento</i> o <i>Fuera de servicio</i>. <b>Una pregunta antes de empezar: ¿qué creen que pasa si alguien intenta mandar a mantenimiento un equipo que está prestado?</b> Veámoslo en el simulador:</p>
   <ol>
     <li><b>Clic en <code>realizarPrestamo()</code>:</b> «Cuando un alumno se lleva el equipo, pasa de <i>Disponible</i> a <i>Prestado</i>.»</li>
-    <li><b>Clic en <code>enviar a mant.</code>:</b> «Si estando prestado intento mandarlo a mantenimiento, el sistema <b>lo rechaza</b> para evitar estados imposibles.»</li>
-    <li><b>Clic en <code>devolver(con daño)</code>:</b> «Si el alumno lo devuelve malogrado, pasa automáticamente a <i>En mantenimiento</i>.»</li>
+    <li><b>Clic en <code>enviar a mant.</code>:</b> «¡Lo rechaza! Un equipo prestado no se puede tocar, así evitamos estados imposibles.»</li>
+    <li><b>Clic en <code>devolver(con daño)</code>:</b> «Si lo devuelven malogrado, pasa solo a <i>En mantenimiento</i>.»</li>
     <li><b>Clic en <code>Reparado</code>:</b> «Cuando el técnico lo arregla, vuelve a estar <i>Disponible</i>.»</li>
-    <li><b>Señalar <i>Estado 4 (Fuera de servicio)</i>:</b> «Y si no tiene arreglo, se marca como <code>Irreparable</code>: ya no se puede volver a prestar, pero se conserva su historial.»</li>
+    <li><b>Señalar <i>Estado 4 (Fuera de servicio)</i>:</b> «Y si no tiene arreglo, se marca <code>Irreparable</code>: ya no se presta más, pero queda su historial.»</li>
   </ol>
-  <p>Además, el programa lee los datos con <code>getline</code> y valida dígito por dígito para que no se cuelgue si alguien escribe letras. Ahora continúa <b>Gerald</b>.</p>
+  <p>Además, el programa no se rompe si alguien escribe letras donde van números. Ahora continúa <b>Gerald</b>.</p>
 </div>
 
 <!-- ============ GERALD ============ -->
@@ -174,20 +175,22 @@
 
 <h3>Diapositiva 6 · Diseño orientado a objetos <span class="meta">(30 s)</span></h3>
 <div class="speech">
-  <p>Gracias, Piero. Internamente usamos <b>cuatro clases</b>: <code>Equipo</code> y <code>Estudiante</code> como entidades encapsuladas, <code>Prestamo</code> como transacción y <code>Laboratorio</code> como controlador con los tres <code>std::vector</code>.</p>
-  <p>Tres decisiones clave: <b>composición</b> por valor dentro de <code>Laboratorio</code>, <b>referencias por código entero</b> en vez de punteros (porque <code>push_back()</code> puede reubicar memoria e invalidar punteros) y <b>sin herencia</b>, porque ninguna clase tiene relación «es un» con otra.</p>
+  <p>Gracias, Piero. Por dentro el programa se arma con <b>cuatro piezas</b>, que en C++ llamamos clases: <code>Equipo</code>, <code>Estudiante</code>, <code>Prestamo</code> y <code>Laboratorio</code>, que es la que coordina a las demás.</p>
+  <p><b>Una pregunta: ¿cómo sabe un préstamo a qué equipo y a qué alumno pertenece?</b> Con el <b>código</b> de cada uno, como si fuera su DNI. Elegimos códigos y no punteros porque los punteros pueden quedar apuntando a un lugar equivocado cuando la lista crece, y los códigos además se guardan fácil en un archivo. Otra decisión: <code>Laboratorio</code> <b>contiene</b> todas las listas (eso es composición) y <b>no usamos herencia</b>, porque ninguna clase «es un tipo de» otra.</p>
 </div>
 
 <h3>Diapositiva 7 · Diagrama UML <span class="meta">(30 s)</span></h3>
 <div class="speech">
-  <span class="acc">Teclas de zoom: <kbd>1</kbd> Laboratorio → <kbd>3</kbd> Prestamo → <kbd>0</kbd> Vista completa.</span>
-  <p>Aquí está el diagrama en <b>UML 2.5</b>. Cada caja muestra los <b>atributos privados con signo menos (<code>-</code>)</b>, los <b>métodos públicos con más (<code>+</code>)</b> y sus <b>tipos exactos</b> (<code>int</code>, <code>string</code>, <code>bool</code>, <code>vector</code>, <code>ostream&amp;</code>), coincidiendo <b>uno a uno</b> con nuestro código en C++. Vemos <b>composición</b> (<code>♦</code>, <code>1</code> a <code>0..*</code>) desde <code>Laboratorio</code> hacia las otras tres clases, y <b>asociaciones dirigidas</b> (<code>0..*</code> a <code>1</code>) de <code>Prestamo</code> hacia <code>Equipo</code> y <code>Estudiante</code> por código. La nota documenta por qué no hay herencia y las funciones globales <code>leerEntero</code> y <code>leerNombre</code>.</p>
+  <span class="acc">Teclas de zoom: <kbd>1</kbd> Laboratorio → <kbd>3</kbd> Prestamo → <kbd>0</kbd> Vista completa. Al final, preguntar si quieren ver otra clase de cerca.</span>
+  <p>Este es el plano del programa, el <b>diagrama UML</b>. Vamos a recorrerlo. <i>(Tecla <kbd>1</kbd>)</i> Aquí está <code>Laboratorio</code>, el que manda: los <b>rombos negros</b> significan «contiene a», y los números <code>1</code> y <code>0..*</code> dicen que un laboratorio tiene muchos equipos, alumnos y préstamos. <i>(Tecla <kbd>3</kbd>)</i> Y aquí <code>Prestamo</code>: con sus flechas une a un equipo con un alumno usando sus códigos.</p>
+  <p>En cada caja, el signo <b>menos</b> (<code>-</code>) es privado, el <b>más</b> (<code>+</code>) es público, y los tipos (<code>int</code>, <code>string</code>, <code>bool</code>) coinciden uno a uno con nuestro código en C++. <b>Profesor, ¿quiere que acerquemos alguna clase en particular?</b></p>
 </div>
 
 <h3>Diapositiva 8 · Persistencia y código <span class="meta">(35 s)</span></h3>
 <div class="speech">
   <span class="acc">Clic en <b>Simular archivo faltante</b> y mostrar rápido la pestaña <code>reporte(ostream&amp;)</code>.</span>
-  <p>Cada cambio se sincroniza con <code>equipos.txt</code>, <code>estudiantes.txt</code> y <code>prestamos.txt</code>. Si falta un archivo o un equipo <i>Prestado</i> no tiene préstamo activo, <code>cargarDatos()</code> detiene el programa con código <code>1</code> sin sobrescribir nada. Además, <code>reporte(ostream&amp;)</code> usa la misma función para consola (<code>cout</code>) y archivos (<code>ofstream</code>). Cierra <b>Sebastián</b>.</p>
+  <p>¿Qué pasa si alguien <b>borra un archivo</b> por error? Probémoslo. <i>(Clic en «Simular archivo faltante»)</i> El programa se detiene, avisa y <b>no toca los datos que quedan</b>, para no empeorar el problema.</p>
+  <p>Todo lo que hacemos se guarda en tres archivos de texto: <code>equipos.txt</code>, <code>estudiantes.txt</code> y <code>prestamos.txt</code>, y al abrir el programa se vuelven a leer, comprobando que todo cuadre. <i>(Mostrar la pestaña de reporte)</i> Un detalle de ahorro de código: <code>reporte(ostream&amp;)</code> sirve igual para mostrar el reporte en pantalla o guardarlo en un archivo. Cierra <b>Sebastián</b>.</p>
 </div>
 
 <!-- ============ SEBASTIÁN ============ -->
@@ -196,8 +199,8 @@
 <h3>Diapositiva 9 · Pruebas y reportes <span class="meta">(35 s)</span></h3>
 <div class="speech">
   <span class="acc">Señalar la tabla de pruebas y alternar 2 pestañas de reportes.</span>
-  <p>Gracias, Gerald. Para comprobar que el programa realmente funciona y no se queda en teoría, lo compilamos de forma estricta con <code>g++ -std=c++17 -Wall -Wextra -Wpedantic</code>, obteniendo <b>cero errores y cero advertencias</b>.</p>
-  <p>Después ejecutamos <b>seis casos de prueba</b>: validación contra texto como <code>"abc"</code> y códigos duplicados, rechazo de préstamo sobre un equipo ocupado, transición automática a mantenimiento tras una devolución con daño, recuperación de datos al reiniciar y bloqueo seguro si falta un archivo <code>.txt</code>. A la derecha vemos los <b>cuatro reportes reales</b> que exporta el sistema —general, préstamos pendientes, mantenimiento e inventario—: con 3 equipos registrados (1 disponible, 1 prestado y 1 en mantenimiento), calcula automáticamente una disponibilidad del <b>33.3 %</b>.</p>
+  <p>Gracias, Gerald. <b>¿Cómo sabemos que el programa realmente funciona?</b> Lo pusimos a prueba. Primero lo compilamos con las revisiones más estrictas de C++ (<code>-Wall -Wextra -Wpedantic</code>) y salió <b>sin errores ni advertencias</b>.</p>
+  <p>Después probamos <b>seis situaciones</b> que podrían romperlo: escribir letras como <code>abc</code> donde va un número, repetir un código, prestar un equipo que ya está prestado, devolver uno dañado, cerrar y volver a abrir el programa, y borrar un archivo. En todas respondió bien. <i>(Señalar los reportes)</i> Y aquí están los <b>cuatro reportes</b> que genera solo: con 3 equipos, de los cuales 1 está disponible, la disponibilidad es <b>33.3 %</b>, o sea, uno de cada tres.</p>
 </div>
 
 <h3>Diapositiva 10 · Demostración interactiva en consola <span class="meta">(1 min 15 s)</span></h3>
