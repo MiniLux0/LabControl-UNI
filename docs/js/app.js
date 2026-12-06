@@ -8,7 +8,15 @@ window.App = (() => {
   function renderHero() {
     const p = window.APP_DATA.project;
     document.getElementById("hudBrandName").textContent = p.name;
-    document.getElementById("heroTitle").innerHTML = p.name.replace(" ", "<br>");
+    const titleEl = document.getElementById("heroTitle");
+    titleEl.setAttribute("aria-label", p.name);
+    let charIdx = 0;
+    titleEl.innerHTML = p.name.split(" ").map((word, lineIdx) => {
+      const chars = Array.from(word).map((ch) =>
+        `<span class="hero-char" style="--i:${charIdx++}">${ch}</span>`
+      ).join("");
+      return `<span class="hero-line${lineIdx > 0 ? " hero-line-accent" : ""}" aria-hidden="true">${chars}</span>`;
+    }).join("");
     document.getElementById("heroSubtitle").textContent = p.subtitle;
 
     document.getElementById("heroStats").innerHTML = p.stats.map((s) => `

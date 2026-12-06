@@ -131,5 +131,5 @@ body::before {
     position: relative; opacity: 1 !important; visibility: visible !important;
     page-break-after: always; min-height: 96vh; overflow: visible;
   }
-  .slide .stagger { opacity: 1 !important; transform: none !important; }
+  .slide .stagger, .slide .hero-char { opacity: 1 !important; transform: none !important; animation: none !important; }
 }

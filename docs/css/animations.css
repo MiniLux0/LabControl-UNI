@@ -21,6 +21,33 @@
 .slide.active .stagger.s4 { transition-delay: 0.22s; }
 .slide.active .stagger.s5 { transition-delay: 0.28s; }
 
+/* Cascada letra por letra en portada + reflejo verde sutil */
+.slide .hero-h1.stagger { opacity: 1; transform: none; transition: none; }
+.slide:not(.active) .hero-char { opacity: 0; transform: translateY(120%); }
+.slide.active .hero-char {
+  animation:
+    heroCharIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) calc(60ms + var(--i) * 38ms) both,
+    heroCharSheen 6.8s ease-in-out calc(2.2s + var(--i) * 55ms) infinite;
+}
+.slide.active .hero-line-accent .hero-char {
+  animation:
+    heroCharIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) calc(60ms + var(--i) * 38ms) both,
+    heroCharSheenAccent 6.8s ease-in-out calc(2.2s + var(--i) * 55ms) infinite;
+}
+
+@keyframes heroCharIn {
+  from { opacity: 0; transform: translateY(120%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroCharSheen {
+  0%, 8%, 22%, 100% { color: #F8FAFC; text-shadow: none; }
+  14% { color: #BBF7D0; text-shadow: 0 0 24px rgba(34, 197, 94, 0.42); }
+}
+@keyframes heroCharSheenAccent {
+  0%, 8%, 22%, 100% { color: #4ADE80; text-shadow: none; }
+  14% { color: #ECFDF5; text-shadow: 0 0 26px rgba(74, 222, 128, 0.6); }
+}
+
 /* Flujos SVG */
 .flow-edge { stroke-dasharray: 8 6; animation: dashFlow 1.15s linear infinite; opacity: 0.4; transition: opacity 0.28s, stroke-width 0.28s; }
 .flow-edge.lit { opacity: 1; stroke-width: 3.4; }
