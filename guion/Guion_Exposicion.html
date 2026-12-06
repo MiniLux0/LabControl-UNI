@@ -200,16 +200,17 @@
   <p>Después ejecutamos <b>seis casos de prueba</b>: validación contra texto como <code>"abc"</code> y códigos duplicados, rechazo de préstamo sobre un equipo ocupado, transición automática a mantenimiento tras una devolución con daño, recuperación de datos al reiniciar y bloqueo seguro si falta un archivo <code>.txt</code>. A la derecha vemos los <b>cuatro reportes reales</b> que exporta el sistema —general, préstamos pendientes, mantenimiento e inventario—: con 3 equipos registrados (1 disponible, 1 prestado y 1 en mantenimiento), calcula automáticamente una disponibilidad del <b>33.3 %</b>.</p>
 </div>
 
-<h3>Diapositiva 10 · Demostración narrada en consola <span class="meta">(1 min 05 s)</span></h3>
+<h3>Diapositiva 10 · Demostración interactiva en consola <span class="meta">(1 min 15 s)</span></h3>
 <div class="speech">
-  <span class="acc"><kbd>Alt</kbd>+<kbd>Tab</kbd> a <code>LabControl.exe</code> (limpio con <code>RESET_DEMO.bat</code>). Narrar cada paso mientras se teclea.</span>
+  <span class="acc"><kbd>Alt</kbd>+<kbd>Tab</kbd> a <code>LabControl.exe</code> (limpio con <code>RESET_DEMO.bat</code>). Hablar mirando al profesor/salón en cada paso.</span>
+  <p>Para no quedarnos solo en diapositivas, <b>probemos el programa juntos en vivo</b>:</p>
   <ol>
-    <li><b>Validación y registro (<code>1→1</code> y <code>2→1</code>):</b> «Primero pruebo escribir <code>abc</code> donde pide un código: como ven, el sistema lo rechaza sin colgarse ni entrar en bucle. Ahora registro tres equipos —<b>101, 102, 103</b>— y dos estudiantes: <b>202501</b> y <b>202502</b>.»</li>
-    <li><b>Préstamo y control de conflictos (<code>3→1</code>):</b> «Presto el 101 a Ana y el 102 a Luis. Si intento prestar el 101 otra vez, responde de inmediato <b>«Equipo no disponible»</b>, evitando préstamos duplicados.»</li>
-    <li><b>Devolución con daño y reportes (<code>3→2</code> y <code>5→6</code>):</b> «Devuelvo el 102 marcando <b>con daño</b>: automáticamente pasa a <i>En mantenimiento</i>. Desde el módulo 5, opción 6, exporto los cuatro reportes <code>.txt</code> de una sola vez.»</li>
-    <li><b>Prueba de persistencia (<code>0</code> → reabrir → <code>1→2</code>):</b> «Cierro el programa con <code>0</code> y lo vuelvo a abrir: aparece <b>«Datos recuperados correctamente»</b> con el inventario y estados intactos. Y al abrir <code>Prestamos_Pendientes.txt</code>, confirma en disco el equipo 101 prestado a Ana.»</li>
+    <li><b>Reto de validación y registro (<code>1→1</code> y <code>2→1</code>):</b> «Primero intentemos romperlo: ¿qué pasa si escribo <code>abc</code> donde pide un código numérico?» <i>(teclear <code>abc</code>)</i> «Lo rechaza limpio sin colgarse. Ahora registro <b>101</b> (Osciloscopio), <b>102</b> (Multímetro) —<b>profesor o algún compañero, ¿qué tercer equipo ponemos para el 103?</b>» <i>(anotar lo que digan, o Fuente DC)</i> «Y registro a dos alumnos: <b>202501</b> (Ana) y <b>202502</b> (Luis).»</li>
+    <li><b>Préstamo, conflicto y filtro en vivo (<code>3→1</code>, <code>1→2</code> vs <code>1→3</code>):</b> «Presto el 101 a Ana y el 102 a Luis. <b>¿Debería dejarme prestar el 101 otra vez?</b> Probemos...» <i>(<code>3→1→101</code>)</i> «Bloqueado al instante: <b>«Equipo no disponible»</b>. Y en Equipos miren la diferencia: opción <code>2</code> muestra los tres equipos con su estado, mientras opción <code>3</code> filtra <b>solo</b> el 103 que sigue disponible.»</li>
+    <li><b>Devolución con daño y reportes (<code>3→2</code> y <code>5→6</code>):</b> «Simulamos un caso real: Luis devuelve el 102, pero <b>con daño</b> (Opción 2). Sin hacer nada extra, el sistema lo mueve solo a <i>En mantenimiento</i>. Y con <code>5→6</code> exportamos los cuatro reportes <code>.txt</code> de golpe.»</li>
+    <li><b>Prueba de fuego — persistencia (<code>0</code> → reabrir → <code>1→2</code>):</b> «Última prueba: <b>¿si cierro el programa ahora mismo se pierden los datos?</b> Salgo con <code>0</code>, vuelvo a abrir <code>LabControl.exe</code>... y ahí está: <b>«Datos recuperados correctamente»</b>, todo intacto y reflejado en <code>Prestamos_Pendientes.txt</code>.»</li>
   </ol>
-  <p class="meta"><i>Comodín si el profesor pide CRUD extra en vivo:</i> <code>1→3</code> listar disponibles · <code>1→4</code> consultar 101 · <code>1→5</code> modificar nombre · <code>1→6</code> intentar borrar 101 (bloqueado por historial).</p>
+  <p class="meta"><i>Comodín si el profesor pide probar CRUD extra:</i> <code>1→4</code> consultar 101 · <code>1→5</code> modificar nombre · <code>1→6</code> intentar borrar 101 (bloqueado por historial).</p>
 </div>
 
 <h3>Diapositiva 11 · Conclusiones y cierre <span class="meta">(30 s)</span></h3>
