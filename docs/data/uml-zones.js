@@ -1,6 +1,6 @@
 window.APP_DATA = window.APP_DATA || {};
 
-/* Exact sub-pixel normalized bounding boxes [0..1] measured from UML_LabControl_UNI_Mejorado.svg (4621x3700) */
+/* Exact sub-pixel normalized bounding boxes [0..1] measured from UML_LabControl_UNI.svg (4621x3700) */
 window.APP_DATA.umlZones = {
   all: {
     label: "Vista Completa",

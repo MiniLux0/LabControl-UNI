@@ -26,14 +26,14 @@ window.PersistenceSim = (() => {
       ? `${window.Icons.svg("check", 14)} Restaurar estado normal`
       : `${window.Icons.svg("shield", 14)} Simular archivo faltante`;
 
-    document.getElementById("pBoxLeft").setAttribute("stroke", corrupt ? "#EF4444" : "#22C55E");
+    document.getElementById("pBoxLeft").style.stroke = corrupt ? "var(--red)" : "var(--green)";
     document.getElementById("pBoxLeftLine2").textContent = corrupt ? "[X] prestamos.txt FALTANTE" : "prestamos.txt";
     document.getElementById("pBoxLeftStatus").textContent = corrupt ? "Error: archivo incompleto detectado" : "OK: 3/3 archivos íntegros";
-    document.getElementById("pBoxLeftStatus").setAttribute("fill", corrupt ? "#F87171" : "#22C55E");
-    document.getElementById("pBoxMid").setAttribute("stroke", corrupt ? "#EF4444" : "#38BDF8");
+    document.getElementById("pBoxLeftStatus").style.fill = corrupt ? "var(--red)" : "var(--green)";
+    document.getElementById("pBoxMid").style.stroke = corrupt ? "var(--red)" : "var(--blue)";
     document.getElementById("pBoxMidStatus").textContent = corrupt ? "Abortado: main() retorna 1 sin sobreescribir" : "OK: validación cruzada verificada";
-    document.getElementById("pBoxMidStatus").setAttribute("fill", corrupt ? "#F87171" : "#22C55E");
-    document.getElementById("pArrLoad").setAttribute("stroke", corrupt ? "#EF4444" : "#22C55E");
+    document.getElementById("pBoxMidStatus").style.fill = corrupt ? "var(--red)" : "var(--green)";
+    document.getElementById("pArrLoad").style.stroke = corrupt ? "var(--red)" : "var(--green)";
   }
 
   return { highlightCpp, toggleCorrupt };

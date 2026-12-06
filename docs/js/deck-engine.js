@@ -13,8 +13,12 @@ window.DeckEngine = (() => {
     if (idx < 0 || idx >= slides.length) return;
     slides.forEach((s, i) => {
       s.classList.remove("active", "prev");
-      if (i === idx) s.classList.add("active");
-      else if (i < idx) s.classList.add("prev");
+      if (i === idx) {
+        s.classList.add("active");
+        s.scrollTop = 0;
+      } else if (i < idx) {
+        s.classList.add("prev");
+      }
     });
     cur = idx;
 
@@ -22,7 +26,7 @@ window.DeckEngine = (() => {
     const speaker = window.APP_DATA.team[meta.speakerIdx];
 
     document.querySelectorAll(".ndot").forEach((d, i) => d.classList.toggle("active", i === cur));
-    document.getElementById("dockCount").textContent = `${cur + 1} / ${slides.length}`;
+    document.getElementById("dockCount").textContent = `${String(cur + 1).padStart(2, "0")} / ${slides.length}`;
     document.getElementById("topProgress").style.width = `${((cur + 1) / slides.length) * 100}%`;
     document.getElementById("hudSpeaker").textContent = `${speaker.shortName} · Bloque ${speaker.id}`;
 
@@ -31,6 +35,18 @@ window.DeckEngine = (() => {
 
   function next() { goSlide(cur + 1); }
   function prev() { goSlide(cur - 1); }
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nextTheme);
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) {
+      btn.innerHTML = nextTheme === "dark"
+        ? `${window.Icons.svg("sun", 14)} <span class="hud-btn-label">Papel</span>`
+        : `${window.Icons.svg("moon", 14)} <span class="hud-btn-label">Chasis</span>`;
+    }
+  }
 
   function toggleFullscreen() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
@@ -82,6 +98,63 @@ window.DeckEngine = (() => {
     });
   }
 
+  function shouldIgnoreSwipe(target) {
+    if (!target || typeof target.closest !== "function") return false;
+    if (target.closest("#umlViewer, #umlViewport, .uml-viewer, .uml-workspace, .uml-stage, .uml-full-viewport")) return true;
+    if (target.closest("pre, table, .table-plate, .code-tabs, .uml-presets, .schematic-plate, .code-card, button, a, input, select, textarea")) return true;
+    let el = target;
+    while (el && el !== document.body && !el.classList.contains("slide")) {
+      if (el.scrollWidth > el.clientWidth + 2) {
+        const ox = getComputedStyle(el).overflowX;
+        if (ox === "auto" || ox === "scroll") return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function initTouchSwipe() {
+    const stage = document.querySelector(".stage");
+    if (!stage) return;
+    let startX = 0, startY = 0, startTime = 0, tracking = false;
+
+    stage.addEventListener("touchstart", (e) => {
+      const modalOpen = document.getElementById("focusModal").classList.contains("open");
+      if (modalOpen || e.touches.length !== 1 || shouldIgnoreSwipe(e.target)) {
+        tracking = false;
+        return;
+      }
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      startTime = Date.now();
+      tracking = true;
+    }, { passive: true });
+
+    stage.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 1) tracking = false;
+    }, { passive: true });
+
+    stage.addEventListener("touchend", (e) => {
+      if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) {
+        tracking = false;
+        return;
+      }
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      const dt = Date.now() - startTime;
+      if (dt > 800) return;
+      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) next();
+        else prev();
+      }
+    }, { passive: true });
+
+    stage.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
+  }
+
   function init() {
     slides = Array.from(document.querySelectorAll(".slide"));
     const dotsNav = document.getElementById("dotsNav");
@@ -105,11 +178,13 @@ window.DeckEngine = (() => {
       else if (e.key === "End") goSlide(slides.length - 1);
       else if (k === "f") toggleFullscreen();
       else if (k === "g") openOverview();
+      else if (k === "t") toggleTheme();
     });
 
     onSlideChange((idx) => { if (idx === slides.length - 1) animateKpis(); });
+    initTouchSwipe();
     goSlide(0);
   }
 
-  return { init, goSlide, next, prev, toggleFullscreen, openModal, closeModal, openOverview, onSlideChange };
+  return { init, goSlide, next, prev, toggleTheme, toggleFullscreen, openModal, closeModal, openOverview, onSlideChange };
 })();

@@ -148,6 +148,125 @@ window.UmlViewport = (() => {
 
     window.addEventListener("mouseup", () => { state.dragging = false; });
 
+    /* Touch gestures: 1-finger pan, 2-finger pinch-to-zoom, double-tap toggle */
+    const touch = {
+      panning: false,
+      pinching: false,
+      moved: false,
+      originX: 0,
+      originY: 0,
+      startDist: 0,
+      startScale: 1,
+      anchorX: 0,
+      anchorY: 0,
+      lastTapTime: 0,
+      lastTapX: 0,
+      lastTapY: 0
+    };
+
+    function getTouchDist(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    function beginPinch(t1, t2) {
+      if (!state.baseW && !measureBase()) return;
+      const rect = viewportEl.getBoundingClientRect();
+      const mx = (t1.clientX + t2.clientX) / 2 - rect.left;
+      const my = (t1.clientY + t2.clientY) / 2 - rect.top;
+      touch.pinching = true;
+      touch.panning = false;
+      touch.moved = true;
+      touch.startDist = Math.max(10, getTouchDist(t1, t2));
+      touch.startScale = state.s;
+      touch.anchorX = (mx - state.tx) / state.s;
+      touch.anchorY = (my - state.ty) / state.s;
+      if (ringEl) ringEl.style.opacity = "0";
+    }
+
+    viewportEl.addEventListener("touchstart", (e) => {
+      if (e.target.closest("button")) return;
+      if (!state.baseW && !measureBase()) return;
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        touch.panning = true;
+        touch.pinching = false;
+        touch.moved = false;
+        touch.originX = t.clientX;
+        touch.originY = t.clientY;
+        state.startX = t.clientX - state.tx;
+        state.startY = t.clientY - state.ty;
+        if (ringEl) ringEl.style.opacity = "0";
+      } else if (e.touches.length >= 2) {
+        beginPinch(e.touches[0], e.touches[1]);
+      }
+    }, { passive: false });
+
+    viewportEl.addEventListener("touchmove", (e) => {
+      if (e.target.closest("button")) return;
+      if (e.touches.length === 1 && touch.panning) {
+        e.preventDefault();
+        const t = e.touches[0];
+        if (!touch.moved && Math.hypot(t.clientX - touch.originX, t.clientY - touch.originY) > 6) {
+          touch.moved = true;
+        }
+        state.tx = t.clientX - state.startX;
+        state.ty = t.clientY - state.startY;
+        render(false);
+      } else if (e.touches.length >= 2) {
+        e.preventDefault();
+        if (!touch.pinching) {
+          beginPinch(e.touches[0], e.touches[1]);
+          return;
+        }
+        const rect = viewportEl.getBoundingClientRect();
+        const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+        const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        const nextS = Math.min(5.0, Math.max(0.75, touch.startScale * (dist / touch.startDist)));
+        state.s = nextS;
+        state.tx = mx - touch.anchorX * nextS;
+        state.ty = my - touch.anchorY * nextS;
+        render(false);
+      }
+    }, { passive: false });
+
+    viewportEl.addEventListener("touchend", (e) => {
+      if (e.target.closest("button")) return;
+      if (e.touches.length === 1 && touch.pinching) {
+        /* Seamless handoff from 2-finger pinch back to 1-finger pan */
+        const t = e.touches[0];
+        touch.pinching = false;
+        touch.panning = true;
+        touch.moved = true;
+        state.startX = t.clientX - state.tx;
+        state.startY = t.clientY - state.ty;
+        return;
+      }
+      if (e.touches.length === 0) {
+        if (!touch.moved && !touch.pinching && e.changedTouches && e.changedTouches.length === 1) {
+          const t = e.changedTouches[0];
+          const now = Date.now();
+          if (now - touch.lastTapTime < 320 && Math.hypot(t.clientX - touch.lastTapX, t.clientY - touch.lastTapY) < 36) {
+            touch.lastTapTime = 0;
+            if (state.s < 1.55) zoomAt(2.25 / state.s, t.clientX, t.clientY, true);
+            else fitZone("all", true);
+          } else {
+            touch.lastTapTime = now;
+            touch.lastTapX = t.clientX;
+            touch.lastTapY = t.clientY;
+          }
+        }
+        touch.panning = false;
+        touch.pinching = false;
+      }
+    }, { passive: false });
+
+    viewportEl.addEventListener("touchcancel", () => {
+      touch.panning = false;
+      touch.pinching = false;
+    }, { passive: true });
+
     return { fitZone, zoomAt, state };
   }
 

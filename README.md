@@ -30,14 +30,14 @@ LabControl-UNI/
 │   ├── Guion_Exposicion.pdf    # Guion completo por integrante (listo para imprimir/celular)
 │   └── Guion_Exposicion.html   # Versión editable del guion
 ├── demo/
-│   ├── LabControl_2.exe    # Ejecutable compilado para Windows (listo para la demo)
+│   ├── LabControl.exe    # Ejecutable compilado para Windows (listo para la demo)
 │   └── RESET_DEMO.bat      # Limpia los .txt antes de empezar la demostración
 ├── codigo/
-│   ├── LabControl_2.cpp    # Código fuente completo en un solo archivo (509 líneas)
+│   ├── LabControl.cpp    # Código fuente completo en un solo archivo (509 líneas)
 │   └── modular/            # Versión separada en headers (include/, src/, compilar.bat)
 ├── diagramas/
-│   ├── UML_LabControl_UNI_Mejorado.png
-│   └── UML_LabControl_UNI_Mejorado.svg
+│   ├── UML_LabControl_UNI.png
+│   └── UML_LabControl_UNI.svg
 └── ejemplos_reportes/      # Archivos TXT de respaldo generados tras la demo
 ```
 
@@ -52,7 +52,7 @@ LabControl-UNI/
    - **`→` / `←`** (o `Espacio`) — Siguiente / anterior diapositiva
    - **`G`** — Abrir mapa para saltar directo a cualquier diapositiva
    - **`Esc`** — Cerrar cualquier vista ampliada (UML, código o reportes)
-   - **`Alt + Tab`** — Cambiar a la ventana de consola `LabControl_2.exe` en la diapositiva 10
+   - **`Alt + Tab`** — Cambiar a la ventana de consola `LabControl.exe` en la diapositiva 10
 
 ---
 
@@ -60,7 +60,7 @@ LabControl-UNI/
 
 Antes de exponer:
 1. Entra a la carpeta `demo/` y ejecuta **`RESET_DEMO.bat`** para borrar cualquier `.txt` de pruebas anteriores.
-2. Abre **`LabControl_2.exe`** y déjalo listo detrás del navegador.
+2. Abre **`LabControl.exe`** y déjalo listo detrás del navegador.
 3. **Importante:** los códigos de equipo y estudiante son enteros positivos (`leerEntero()` solo acepta dígitos). Usa los datos de la guía y **no** códigos UNI con letra al final:
    - Equipos: `101`, `102`, `103`
    - Estudiantes: `202501` (Ana Torres), `202502` (Luis Paredes)
@@ -71,7 +71,7 @@ Antes de exponer:
 3. **Validar rechazo (`3 → 1`):** intentar prestar `101` otra vez → `"Equipo no disponible"`.
 4. **Devolver con daño (`3 → 2`):** devolver `102` con Opción `2` (Con daño) → pasa a *En mantenimiento*.
 5. **Exportar reportes (`5 → 6`):** genera los 4 archivos TXT de una vez.
-6. **Probar persistencia:** salir con `0`, reabrir `LabControl_2.exe` y listar equipos (`1 → 2`).
+6. **Probar persistencia:** salir con `0`, reabrir `LabControl.exe` y listar equipos (`1 → 2`).
 7. **Mostrar reportes:** abrir `Prestamos_Pendientes.txt` y `Reporte_Mantenimiento.txt` en el Bloc de Notas.
 
 ---
@@ -82,13 +82,13 @@ El proyecto usa solo bibliotecas estándar de C++17 (`iostream`, `string`, `vect
 
 **Versión de un archivo:**
 ```bash
-g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static codigo/LabControl_2.cpp -o LabControl_2.exe
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static codigo/LabControl.cpp -o LabControl.exe
 ```
 
 **Versión modular:**
 ```bash
 cd codigo/modular
-g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static -Iinclude src/main.cpp -o LabControl_UNI.exe
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static -Iinclude src/main.cpp -o LabControl.exe
 ```
 (En Windows también puedes ejecutar `codigo/modular/compilar.bat`).
 

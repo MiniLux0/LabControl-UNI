@@ -2,222 +2,231 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<title>LabControl UNI · Guion de exposición</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LabControl UNI · Guion de Exposición (Versión Breve 20/20)</title>
 <style>
-  @page { size: A4; margin: 16mm 15mm; }
+  @page { size: A4; margin: 14mm 14mm; }
   * { box-sizing: border-box; }
-  body { font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 11.5pt; line-height: 1.55; color: #1b2433; max-width: 820px; margin: 0 auto; padding: 24px; }
-  h1 { font-size: 24pt; margin: 0 0 4px; letter-spacing: -0.02em; }
-  h2 { font-size: 16pt; margin: 30px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #16a34a; page-break-after: avoid; }
-  h3 { font-size: 12.5pt; margin: 20px 0 4px; color: #0f5132; page-break-after: avoid; }
-  .sub { color: #5b6678; margin-bottom: 18px; }
-  table { border-collapse: collapse; width: 100%; margin: 10px 0 6px; font-size: 10.5pt; }
-  th, td { border: 1px solid #d5dbe5; padding: 6px 10px; text-align: left; vertical-align: top; }
-  th { background: #eef2f7; }
-  .speech p { margin: 6px 0 10px; }
-  .acc { display: block; margin: 8px 0; padding: 6px 12px; border-left: 4px solid #2563eb; background: #eef4ff; color: #1e3a8a; font-size: 10.5pt; }
-  .meta { color: #5b6678; font-size: 10pt; margin: 0 0 2px; }
-  .qa { margin: 8px 0; padding: 8px 12px; background: #f6f8fb; border-radius: 6px; page-break-inside: avoid; }
-  .qa b { color: #0f5132; }
-  ul, ol { margin: 6px 0 10px 20px; padding: 0; }
+  body {
+    font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #161614;
+    background: #F4F1EA;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+  .sheet {
+    background: #FAF8F3;
+    border: 1px solid #CDC5B6;
+    border-radius: 4px;
+    padding: 28px 32px;
+  }
+  h1 {
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
+    font-size: 22pt;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+    color: #161614;
+  }
+  h2 {
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
+    font-size: 14.5pt;
+    margin: 26px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #7C1D26;
+    color: #7C1D26;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.5pt;
+    margin: 16px 0 4px;
+    color: #161614;
+    page-break-after: avoid;
+  }
+  .sub { color: #666158; font-size: 10pt; margin-bottom: 16px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 12px; font-size: 10pt; }
+  th, td { border: 1px solid #CDC5B6; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #EAE5DA; color: #161614; font-weight: 600; }
+  .speech p { margin: 5px 0 9px; color: #262522; }
+  .acc {
+    display: block;
+    margin: 6px 0;
+    padding: 5px 10px;
+    border-left: 3px solid #B45309;
+    background: rgba(180, 83, 9, 0.08);
+    color: #78350F;
+    font-size: 9.8pt;
+  }
+  .meta { color: #666158; font-size: 9.5pt; font-weight: 400; }
+  .qa {
+    margin: 7px 0;
+    padding: 7px 11px;
+    background: #F4F1EA;
+    border-left: 3px solid #2C4A63;
+    border-radius: 2px;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  .qa b { color: #7C1D26; }
+  ul, ol { margin: 5px 0 9px 20px; padding: 0; }
   li { margin: 3px 0; }
-  .note { background: #fff7e0; border: 1px solid #f0d58a; padding: 8px 12px; border-radius: 6px; font-size: 10.5pt; }
+  .note {
+    background: rgba(124, 29, 38, 0.06);
+    border: 1px solid rgba(124, 29, 38, 0.25);
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-size: 10pt;
+    margin: 10px 0;
+  }
   .pb { page-break-before: always; }
-  kbd { font-family: Consolas, monospace; font-size: 9.5pt; padding: 1px 6px; border: 1px solid #c8d0dc; border-radius: 4px; background: #f3f5f9; }
+  kbd, code {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 9.2pt;
+    padding: 1px 5px;
+    border: 1px solid #CDC5B6;
+    border-radius: 2px;
+    background: #EAE5DA;
+    color: #161614;
+    white-space: nowrap;
+  }
+  @media print {
+    body { background: #FFFFFF; padding: 0; }
+    .sheet { border: none; padding: 0; background: #FFFFFF; }
+  }
 </style>
 </head>
 <body>
+<div class="sheet">
 
-<h1>LabControl UNI</h1>
-<div class="sub">Guion de exposición · Fundamentos de Programación · Universidad Nacional de Ingeniería</div>
+<h1>LABCONTROL UNI — Guion Breve (20/20)</h1>
+<div class="sub">Fundamentos de Programación · C++17 POO · Universidad Nacional de Ingeniería · Duración total: ~6 min 15 s</div>
 
-<h2>Orden y tiempos</h2>
+<h2>Orden, tiempos y cobertura de rúbrica</h2>
 <table>
-  <tr><th>Quién</th><th>Diapositivas</th><th>Tema</th><th>Tiempo aprox.</th></tr>
-  <tr><td>Jesús Vera</td><td>1 – 3</td><td>Presentación, problema, objetivo y alcance</td><td>2 min 30 s</td></tr>
-  <tr><td>Piero Sánchez</td><td>4 – 5</td><td>Menú, módulos y estados del equipo</td><td>2 min 30 s</td></tr>
-  <tr><td>Gerald Casañe</td><td>6 – 8</td><td>Diseño de clases, UML y persistencia</td><td>3 min</td></tr>
-  <tr><td>Sebastián Tarazona</td><td>9 – 11</td><td>Pruebas, demostración y conclusiones</td><td>3 min</td></tr>
+  <tr><th>Expositor</th><th>Diap.</th><th>Tema</th><th>Tiempo</th></tr>
+  <tr><td><b>1. Jesús Vera</b> (20252703K)</td><td>1 – 3</td><td>Portada, problema, objetivo, importancia y alcance</td><td>1 min 15 s</td></tr>
+  <tr><td><b>2. Piero Sánchez</b> (20251629A)</td><td>4 – 5</td><td>Menú, 5 módulos, máquina de estados y validación</td><td>1 min 15 s</td></tr>
+  <tr><td><b>3. Gerald Casañe</b> (20251368C)</td><td>6 – 8</td><td>POO (4 clases), UML 2.5 con acceso/tipos y persistencia</td><td>1 min 35 s</td></tr>
+  <tr><td><b>4. Sebastián Tarazona</b> (20251617C)</td><td>9 – 11</td><td>Pruebas (0 warnings), demo narrada en consola y cierre</td><td>2 min 10 s</td></tr>
 </table>
-<p class="meta">Total: unos 11 minutos, más las preguntas. Cada parte está escrita para leerse en voz alta, pero lo mejor es que cada uno la diga con sus propias palabras: lo importante son las ideas, no la frase exacta.</p>
 
-<h2>Antes de empezar</h2>
-<ul>
-  <li>Ejecutar <b>RESET_DEMO.bat</b> (o usar una carpeta con solo el .exe) para que no haya archivos TXT previos. Así la demostración parte de cero y el programa muestra «Registro inicial vacío».</li>
-  <li>Tener a mano <b>LabControl_2.exe</b> (carpeta <code>DEMO_LISTA_PARA_EXPONER</code>) para abrirlo en la demo, detrás de la presentación (se cambia con <kbd>Alt</kbd>+<kbd>Tab</kbd>).</li>
-  <li>Abrir <b>index.html</b> y pasar a pantalla completa con <kbd>F</kbd>. Se avanza con <kbd>→</kbd> y se retrocede con <kbd>←</kbd>. Con <kbd>G</kbd> se ve la lista de diapositivas.</li>
-  <li>Probar una vez el programa completo en la computadora que se va a usar.</li>
-  <li>En la demo se usan solo códigos numéricos: equipos <b>101, 102, 103</b> y alumnos <b>202501, 202502</b>. El programa no acepta letras en los códigos.</li>
-</ul>
+<div class="note">
+  <b>Checklist 2 minutos antes:</b>
+  (1) Ejecutar <code>RESET_DEMO.bat</code> ·
+  (2) Abrir <code>LabControl.exe</code> detrás del navegador (<kbd>Alt</kbd>+<kbd>Tab</kbd>) ·
+  (3) Abrir <code>docs/index.html</code> y pulsar <kbd>F</kbd> (pantalla completa), <kbd>T</kbd> (Papel/Chasis), <kbd>0</kbd>–<kbd>5</kbd> (zoom UML) ·
+  (4) Códigos de demo: equipos <b>101, 102, 103</b> y alumnos <b>202501, 202502</b>.
+</div>
 
 <!-- ============ JESÚS ============ -->
-<h2 class="pb">Jesús Vera · diapositivas 1 a 3</h2>
+<h2>1. Jesús Vera · Diapositivas 1 a 3 <span class="meta">(1 min 15 s)</span></h2>
 
-<h3>Diapositiva 1 · Portada <span class="meta">(30 s)</span></h3>
+<h3>Diapositiva 1 · Portada <span class="meta">(15 s)</span></h3>
 <div class="speech">
-<p>Buenos días, profesor. Buenos días a todos. Somos el grupo de Fundamentos de Programación y hoy les vamos a presentar <b>LabControl UNI</b>, un programa en C++ que sirve para controlar los equipos de un laboratorio.</p>
-<p>Yo soy Jesús Vera y voy a explicar el problema y el alcance del proyecto. Después Piero va a mostrar los módulos y los estados de los equipos, Gerald nos contará cómo está diseñado el programa y cómo guarda los datos, y Sebastián va a cerrar con las pruebas y la demostración.</p>
+  <p>Buenos días, profesor y compañeros. Somos <b>Piero, Gerald, Sebastián</b> y quien les habla, <b>Jesús Vera</b>, y presentamos <b>LabControl UNI</b>: un programa en C++ orientado a objetos para gestionar el inventario, los préstamos y el mantenimiento de los equipos de un laboratorio.</p>
 </div>
 
-<h3>Diapositiva 2 · El problema <span class="meta">(60 s)</span></h3>
+<h3>Diapositiva 2 · El problema <span class="meta">(25 s)</span></h3>
 <div class="speech">
-<p>Pensemos en un laboratorio de la universidad donde se prestan osciloscopios, multímetros y fuentes. Si todo eso se anota en un cuaderno o en hojas sueltas, empiezan los problemas: no se sabe rápido qué equipo está libre, quién se llevó cada uno ni cuáles están malogrados.</p>
-<span class="acc">Señalar la tarjeta de Causas.</span>
-<p>Vemos tres causas. Los registros son manuales y no tienen códigos que se validen. No hay un estado claro por equipo. Y no queda historial, entonces es difícil saber quién usó un equipo antes de que fallara.</p>
-<span class="acc">Señalar la tarjeta de Consecuencias.</span>
-<p>¿Qué trae eso? Se pierde tiempo buscando un equipo que funcione al empezar la práctica, hay préstamos sin un responsable claro y los equipos dañados se mezclan con los que sí funcionan.</p>
-<span class="acc">Señalar la tarjeta de A quiénes afecta.</span>
-<p>Esto afecta al encargado del laboratorio, que tiene más trabajo y más errores de conteo; a los estudiantes, que esperan más para recibir o devolver un equipo; y a la gestión académica, que no tiene datos de qué se usa más. Una aclaración: este es un escenario que planteamos para el curso, no es una auditoría de un laboratorio en particular.</p>
+  <span class="acc">Señalar las 3 columnas: Causas · Consecuencias · A quiénes afecta.</span>
+  <p>Cuando un laboratorio controla osciloscopios, multímetros y fuentes en cuadernos, faltan códigos validados, estados claros e historial. Eso provoca pérdida de tiempo al iniciar prácticas, extravíos sin responsable y equipos dañados mezclados con los operativos, afectando al encargado, a los estudiantes y a la gestión académica.</p>
 </div>
 
-<h3>Diapositiva 3 · Objetivo y alcance <span class="meta">(60 s)</span></h3>
+<h3>Diapositiva 3 · Objetivo y alcance <span class="meta">(35 s)</span></h3>
 <div class="speech">
-<p>Con eso en mente, nuestro objetivo fue desarrollar un programa en C++ que registre equipos y estudiantes, controle los préstamos y las devoluciones, gestione el mantenimiento y genere reportes, guardando todo en archivos de texto.</p>
-<span class="acc">Señalar la tarjeta Solución propuesta.</span>
-<p>Lo usa el encargado del laboratorio desde un menú de consola. Usamos solo C++ estándar, con iostream, string, vector y fstream, así que no necesita internet ni una base de datos. Tiene cinco procesos: inventario, alumnos, préstamos y devoluciones, mantenimiento y reportes.</p>
-<span class="acc">Señalar la tarjeta Alcance.</span>
-<p>También queremos ser claros con lo que no hace. Sí guarda los datos automáticamente en tres archivos y los recupera al reiniciar, usa códigos únicos, no deja eliminar equipos que ya tienen historial y detecta archivos dañados. No maneja fechas de vencimiento, ni multas, ni contraseñas. Y cuando decimos «préstamos pendientes» hablamos de los que siguen activos, no de los vencidos.</p>
-<p>Con esto le paso la palabra a Piero.</p>
+  <p>Nuestro objetivo fue desarrollar un sistema de consola en <b>C++17 estándar</b>, sin dependencias externas ni internet, operado por el <b>encargado del laboratorio</b> para cubrir cinco procesos: <b>equipos, alumnos, préstamos y devoluciones, mantenimiento y reportes</b>, guardando todo en archivos <code>.txt</code>.</p>
+  <p><b>Su importancia</b> está en garantizar trazabilidad inmediata y evitar errores de conteo al validar cada operación. El programa asegura que ningún código se repita, guarda los datos automáticamente en cada cambio, no deja borrar equipos que ya fueron prestados y avisa si falta algún archivo al abrirlo. En esta primera versión no incluimos fechas de entrega, multas ni contraseñas. Ahora le paso la palabra a <b>Piero</b>.</p>
 </div>
-
-<h3>Si te preguntan (Jesús)</h3>
-<div class="qa"><b>¿Por qué no usaron una base de datos?</b><br>Porque el proyecto está pensado en C++ estándar y sin dependencias. Para el tamaño del laboratorio, los archivos de texto alcanzan, y así el programa funciona en cualquier computadora sin instalar nada.</div>
-<div class="qa"><b>¿Qué le falta al programa?</b><br>Lo dejamos fuera a propósito: fechas de vencimiento, multas y contraseñas. Serían las primeras mejoras si se continúa el proyecto.</div>
 
 <!-- ============ PIERO ============ -->
-<h2 class="pb">Piero Sánchez · diapositivas 4 y 5</h2>
+<h2>2. Piero Sánchez · Diapositivas 4 y 5 <span class="meta">(1 min 15 s)</span></h2>
 
-<h3>Diapositiva 4 · Menú y módulos <span class="meta">(80 s)</span></h3>
+<h3>Diapositiva 4 · Menú y módulos <span class="meta">(35 s)</span></h3>
 <div class="speech">
-<p>Gracias, Jesús. Esta es la pantalla del menú principal del programa, tal como se ve en la consola.</p>
-<span class="acc">Clic en la opción 1.</span>
-<p>La opción 1 es la gestión de equipos: registrar, listar, consultar, modificar y eliminar. Cada cambio se guarda en equipos.txt. Aquí hay una validación: no deja registrar el código cero ni uno repetido, y no deja eliminar un equipo que ya aparece en el historial de préstamos.</p>
-<span class="acc">Clic en la opción 2.</span>
-<p>La opción 2 es de estudiantes. Se registran con su código y su nombre, y se puede ver el historial de préstamos de cada uno.</p>
-<span class="acc">Clic en la opción 3.</span>
-<p>La 3 es de préstamos y devoluciones. Solo se presta un equipo si está disponible, y si se devuelve con daño, pasa solo a mantenimiento.</p>
-<span class="acc">Clic en la opción 4.</span>
-<p>La 4 es de mantenimiento. Se puede enviar a revisión un equipo disponible y después marcarlo como reparado o como irreparable. El programa no permite tocar un equipo que está prestado ni uno dado de baja.</p>
-<span class="acc">Clic en la opción 5.</span>
-<p>Y la 5 es de reportes: calcula los totales, el porcentaje de disponibilidad y los equipos más solicitados, y puede mostrarlos en pantalla o exportar los cuatro reportes de una sola vez.</p>
+  <span class="acc">Hacer clic rápido en las opciones 1 → 5 de la consola interactiva.</span>
+  <p>Gracias, Jesús. El encargado opera todo desde un menú principal claro con cinco módulos con submenús, opción <code>6</code> para guardar manualmente y <code>0</code> para salir:</p>
+  <ol>
+    <li><b>Equipos:</b> registrar, listar todos o disponibles, consultar, modificar nombre y eliminar, validando códigos únicos y bloqueando borrar equipos con historial.</li>
+    <li><b>Estudiantes:</b> padrón de alumnos e historial individual de préstamos.</li>
+    <li><b>Préstamos y devoluciones:</b> solo presta equipos <i>Disponibles</i> y, si vuelve con daño, lo pasa automáticamente a mantenimiento.</li>
+    <li><b>Mantenimiento:</b> registra el paso a <i>Reparado</i> o <i>Irreparable</i> sin tocar equipos prestados ni dados de baja.</li>
+    <li><b>Reportes:</b> calcula disponibilidad y exporta los cuatro <code>.txt</code> de una sola vez.</li>
+  </ol>
 </div>
 
-<h3>Diapositiva 5 · Estados de un equipo <span class="meta">(70 s)</span></h3>
+<h3>Diapositiva 5 · Estados de un equipo <span class="meta">(40 s)</span></h3>
 <div class="speech">
-<p>Todo esto gira alrededor del estado de cada equipo. Hay cuatro: disponible, prestado, en mantenimiento y fuera de servicio. Vamos a probarlo.</p>
-<span class="acc">Clic en «realizarPrestamo()».</span>
-<p>Si presto el equipo, pasa de disponible a prestado.</p>
-<span class="acc">Clic en «devolver(con daño)».</span>
-<p>Si lo devuelvo con daño, pasa automáticamente a mantenimiento.</p>
-<span class="acc">Clic en «Mant: Reparado».</span>
-<p>Cuando lo reparan, vuelve a estar disponible.</p>
-<span class="acc">Clic en «realizarPrestamo()» y luego en «enviar a mant.».</span>
-<p>Ahora lo presto otra vez e intento enviarlo a mantenimiento. El programa lo rechaza, porque un equipo prestado no se puede modificar. Así evitamos estados imposibles.</p>
-<span class="acc">Clic en «devolver(sin daño)», «enviar a mant.» y «Mant: Irreparable».</span>
-<p>Y si un equipo no tiene arreglo, se marca como irreparable y pasa al estado 4, que es el final: ya no se puede prestar, pero su registro se conserva.</p>
-<span class="acc">Señalar las cuatro tarjetas de abajo.</span>
-<p>Abajo resumimos las reglas: los códigos son mayores que cero, solo se presta en estado 1, no se borra el historial y las entradas se leen dígito por dígito con getline, para que el programa no se cuelgue si alguien escribe letras. Le paso la palabra a Gerald.</p>
+  <p>Cada equipo del laboratorio solo puede estar en uno de <b>cuatro estados</b>: <i>Disponible</i>, <i>Prestado</i>, <i>En mantenimiento</i> o <i>Fuera de servicio</i>. Veamos cómo cambian paso a paso en el simulador:</p>
+  <ol>
+    <li><b>Clic en <code>realizarPrestamo()</code>:</b> «Cuando un alumno se lleva el equipo, pasa de <i>Disponible</i> a <i>Prestado</i>.»</li>
+    <li><b>Clic en <code>enviar a mant.</code>:</b> «Si estando prestado intento mandarlo a mantenimiento, el sistema <b>lo rechaza</b> para evitar estados imposibles.»</li>
+    <li><b>Clic en <code>devolver(con daño)</code>:</b> «Si el alumno lo devuelve malogrado, pasa automáticamente a <i>En mantenimiento</i>.»</li>
+    <li><b>Clic en <code>Reparado</code>:</b> «Cuando el técnico lo arregla, vuelve a estar <i>Disponible</i>.»</li>
+    <li><b>Señalar <i>Estado 4 (Fuera de servicio)</i>:</b> «Y si no tiene arreglo, se marca como <code>Irreparable</code>: ya no se puede volver a prestar, pero se conserva su historial.»</li>
+  </ol>
+  <p>Además, el programa lee los datos con <code>getline</code> y valida dígito por dígito para que no se cuelgue si alguien escribe letras. Ahora continúa <b>Gerald</b>.</p>
 </div>
-
-<h3>Si te preguntan (Piero)</h3>
-<div class="qa"><b>¿Qué significa el estado 4, fuera de servicio?</b><br>Es un estado final. Un equipo llega ahí cuando, estando en mantenimiento, se marca como irreparable. Ya no se puede prestar, pero se conserva su registro para el inventario y los reportes.</div>
-<div class="qa"><b>¿Por qué no se puede eliminar un equipo que ya fue prestado?</b><br>Para no dejar préstamos en el historial apuntando a un código que ya no existe.</div>
 
 <!-- ============ GERALD ============ -->
-<h2 class="pb">Gerald Casañe · diapositivas 6 a 8</h2>
+<h2 class="pb">3. Gerald Casañe · Diapositivas 6 a 8 <span class="meta">(1 min 35 s)</span></h2>
 
-<h3>Diapositiva 6 · Diseño orientado a objetos <span class="meta">(60 s)</span></h3>
+<h3>Diapositiva 6 · Diseño orientado a objetos <span class="meta">(30 s)</span></h3>
 <div class="speech">
-<p>Gracias, Piero. Yo voy a explicar cómo está hecho el programa por dentro. Usamos cuatro clases.</p>
-<p><b>Equipo</b> y <b>Estudiante</b> son las entidades: guardan sus datos en atributos privados y se consultan con getters. <b>Prestamo</b> representa cada préstamo: guarda el código del equipo, el del estudiante, si sigue activo y si se devolvió con daño. Y <b>Laboratorio</b> es la clase que coordina todo: tiene tres vectores, uno de equipos, uno de estudiantes y uno de préstamos, y todos los métodos que usa el menú. Todos los constructores tienen valores por defecto.</p>
-<span class="acc">Señalar el recuadro naranja.</span>
-<p>Hay dos decisiones que queremos explicar. Primero, Laboratorio guarda los objetos por valor dentro de sus vectores: eso es composición. Segundo, Prestamo guarda códigos y no punteros, porque cuando un vector crece con push_back() puede mover su memoria, y los punteros quedarían apuntando a un lugar que ya no es el correcto. Y no usamos herencia porque ninguna de nuestras clases es un tipo de otra.</p>
+  <p>Gracias, Piero. Internamente usamos <b>cuatro clases</b>: <code>Equipo</code> y <code>Estudiante</code> como entidades encapsuladas, <code>Prestamo</code> como transacción y <code>Laboratorio</code> como controlador con los tres <code>std::vector</code>.</p>
+  <p>Tres decisiones clave: <b>composición</b> por valor dentro de <code>Laboratorio</code>, <b>referencias por código entero</b> en vez de punteros (porque <code>push_back()</code> puede reubicar memoria e invalidar punteros) y <b>sin herencia</b>, porque ninguna clase tiene relación «es un» con otra.</p>
 </div>
 
-<h3>Diapositiva 7 · Diagrama UML <span class="meta">(55 s)</span></h3>
+<h3>Diapositiva 7 · Diagrama UML <span class="meta">(30 s)</span></h3>
 <div class="speech">
-<p>Este es el diagrama de clases. Aquí están las cuatro clases con sus atributos y sus métodos: el signo menos es privado y el más es público.</p>
-<span class="acc">Clic en «Laboratorio».</span>
-<p>Laboratorio se relaciona con las otras tres clases por composición, el rombo relleno, con multiplicidad uno a muchos: administra equipos, almacena préstamos y registra estudiantes.</p>
-<span class="acc">Clic en «Prestamo».</span>
-<p>Prestamo se asocia con Equipo y con Estudiante por código: muchos préstamos pueden corresponder a un mismo equipo o a un mismo estudiante.</p>
-<span class="acc">Clic en «Relaciones y Nota», y luego «Vista Completa».</span>
-<p>Y en la nota de diseño explicamos por qué usamos códigos en lugar de punteros. El diagrama lo hicimos para que coincida con el código en C++.</p>
-<span class="acc">Si hace falta mostrar un detalle: botón «Pantalla completa» o rueda del mouse para acercar.</span>
+  <span class="acc">Teclas de zoom: <kbd>1</kbd> Laboratorio → <kbd>3</kbd> Prestamo → <kbd>0</kbd> Vista completa.</span>
+  <p>Aquí está el diagrama en <b>UML 2.5</b>. Cada caja muestra los <b>atributos privados con signo menos (<code>-</code>)</b>, los <b>métodos públicos con más (<code>+</code>)</b> y sus <b>tipos exactos</b> (<code>int</code>, <code>string</code>, <code>bool</code>, <code>vector</code>, <code>ostream&amp;</code>), coincidiendo <b>uno a uno</b> con nuestro código en C++. Vemos <b>composición</b> (<code>♦</code>, <code>1</code> a <code>0..*</code>) desde <code>Laboratorio</code> hacia las otras tres clases, y <b>asociaciones dirigidas</b> (<code>0..*</code> a <code>1</code>) de <code>Prestamo</code> hacia <code>Equipo</code> y <code>Estudiante</code> por código. La nota documenta por qué no hay herencia y las funciones globales <code>leerEntero</code> y <code>leerNombre</code>.</p>
 </div>
 
-<h3>Diapositiva 8 · Persistencia y código <span class="meta">(65 s)</span></h3>
+<h3>Diapositiva 8 · Persistencia y código <span class="meta">(35 s)</span></h3>
 <div class="speech">
-<p>Por último, cómo guardamos los datos para no perderlos. Mientras el programa está abierto, los datos viven en memoria, en los vectores de Laboratorio, y se sincronizan con tres archivos de texto: equipos, estudiantes y préstamos. Al iniciar, cargarDatos() los lee, y después de cada operación guardarDatos() los vuelve a escribir. Desde el menú 5 también se generan cuatro reportes.</p>
-<span class="acc">Clic en «Simular archivo faltante».</span>
-<p>Si falta uno de los archivos, por ejemplo prestamos.txt, el programa se detiene con código 1 y no sobrescribe los datos que quedan.</p>
-<span class="acc">Clic en la pestaña 1.</span>
-<p>Aquí vemos algunos fragmentos del código. leerEntero() lee con getline y revisa cada carácter, así no se cae si el usuario escribe letras.</p>
-<span class="acc">Clic en la pestaña 2.</span>
-<p>cargarDatos() además comprueba que todo equipo prestado tenga un préstamo activo, y al revés. Si no coincide, el programa no arranca.</p>
-<span class="acc">Clic en la pestaña 3.</span>
-<p>reporte() recibe un ostream por referencia, entonces la misma función sirve para mostrar el reporte en pantalla con cout o escribirlo en un archivo con ofstream.</p>
-<span class="acc">Clic en la pestaña 4.</span>
-<p>Y el proyecto está separado en archivos de cabecera según su responsabilidad, con los nombres de los archivos como constantes. Con esto paso la palabra a Sebastián.</p>
+  <span class="acc">Clic en <b>Simular archivo faltante</b> y mostrar rápido la pestaña <code>reporte(ostream&amp;)</code>.</span>
+  <p>Cada cambio se sincroniza con <code>equipos.txt</code>, <code>estudiantes.txt</code> y <code>prestamos.txt</code>. Si falta un archivo o un equipo <i>Prestado</i> no tiene préstamo activo, <code>cargarDatos()</code> detiene el programa con código <code>1</code> sin sobrescribir nada. Además, <code>reporte(ostream&amp;)</code> usa la misma función para consola (<code>cout</code>) y archivos (<code>ofstream</code>). Cierra <b>Sebastián</b>.</p>
 </div>
-
-<h3>Si te preguntan (Gerald)</h3>
-<div class="qa"><b>¿Por qué no usaron herencia?</b><br>Porque ninguna clase tiene una relación «es un» con otra. Forzar la herencia habría complicado el diseño sin necesidad.</div>
-<div class="qa"><b>¿Por qué Laboratorio tiene composición con las tres colecciones?</b><br>Porque guarda los objetos por valor dentro de sus vectores, y esos objetos dependen de Laboratorio mientras exista el programa.</div>
-<div class="qa"><b>¿Por qué Prestamo guarda códigos y no punteros?</b><br>Porque el vector puede reubicar su memoria al crecer con push_back(), y un puntero directo quedaría inválido. Con códigos no pasa eso y además es más fácil guardarlos en un TXT.</div>
-<div class="qa"><b>¿Por qué leerEntero() usa getline y no cin &gt;&gt;?</b><br>Porque con cin &gt;&gt; una letra puede dejar al flujo en estado de error o en un bucle infinito, y quedan saltos de línea sin leer. Con getline leemos toda la línea y la validamos nosotros.</div>
-<div class="qa"><b>¿Para qué sirve ostream&amp; en reporte(ostream&amp; salida)?</b><br>Para usar la misma función con la consola (cout) y con un archivo (ofstream), sin repetir código.</div>
-<div class="qa"><b>¿Qué pasa si alguien borra o cambia un archivo .txt?</b><br>cargarDatos() verifica que existan los tres archivos y que los préstamos activos coincidan con los equipos en estado prestado. Si algo no cuadra, main() termina con return 1 y no sobrescribe nada.</div>
 
 <!-- ============ SEBASTIÁN ============ -->
-<h2 class="pb">Sebastián Tarazona · diapositivas 9 a 11</h2>
+<h2>4. Sebastián Tarazona · Diapositivas 9 a 11 <span class="meta">(2 min 10 s)</span></h2>
 
-<h3>Diapositiva 9 · Pruebas y reportes <span class="meta">(50 s)</span></h3>
+<h3>Diapositiva 9 · Pruebas y reportes <span class="meta">(35 s)</span></h3>
 <div class="speech">
-<p>Gracias, Gerald. Compilamos con g++, estándar C++17, con las opciones -Wall, -Wextra y -Wpedantic, y salió sin errores ni advertencias. Después probamos seis casos.</p>
-<span class="acc">Recorrer la tabla.</span>
-<p>Entradas y duplicados: si escribimos «abc», el programa vuelve a pedir el dato, y rechaza el código cero y los códigos repetidos. Préstamo ocupado: si intentamos prestar el 101 estando prestado, responde «Equipo no disponible». Devolución con daño: el 102 pasa a mantenimiento. Persistencia: al reabrir el programa dice «Datos recuperados correctamente». Y archivo faltante: sin prestamos.txt, el programa termina sin sobrescribir.</p>
-<span class="acc">Cambiar entre las pestañas de los reportes.</span>
-<p>Estos son los reportes que se generaron: el general, con tres equipos, uno disponible, uno prestado y uno en mantenimiento; los préstamos pendientes; el de mantenimiento y el inventario.</p>
-<span class="acc">Señalar el gráfico.</span>
-<p>Con esos datos la disponibilidad es de 33,3 %: uno de los tres equipos.</p>
+  <span class="acc">Señalar la tabla de pruebas y alternar 2 pestañas de reportes.</span>
+  <p>Gracias, Gerald. Para comprobar que el programa realmente funciona y no se queda en teoría, lo compilamos de forma estricta con <code>g++ -std=c++17 -Wall -Wextra -Wpedantic</code>, obteniendo <b>cero errores y cero advertencias</b>.</p>
+  <p>Después ejecutamos <b>seis casos de prueba</b>: validación contra texto como <code>"abc"</code> y códigos duplicados, rechazo de préstamo sobre un equipo ocupado, transición automática a mantenimiento tras una devolución con daño, recuperación de datos al reiniciar y bloqueo seguro si falta un archivo <code>.txt</code>. A la derecha vemos los <b>cuatro reportes reales</b> que exporta el sistema —general, préstamos pendientes, mantenimiento e inventario—: con 3 equipos registrados (1 disponible, 1 prestado y 1 en mantenimiento), calcula automáticamente una disponibilidad del <b>33.3 %</b>.</p>
 </div>
 
-<h3>Diapositiva 10 · Demostración <span class="meta">(90 s)</span></h3>
+<h3>Diapositiva 10 · Demostración narrada en consola <span class="meta">(1 min 05 s)</span></h3>
 <div class="speech">
-<p>Ahora vamos a ejecutar el programa.</p>
-<span class="acc"><kbd>Alt</kbd>+<kbd>Tab</kbd> a la consola. Seguir las teclas de cada tarjeta.</span>
-<p><b>Paso 1.</b> Registramos tres equipos, del 101 al 103, y dos alumnos, el 202501 y el 202502. Primero escribimos «abc» para mostrar que lo rechaza.</p>
-<p><b>Paso 2.</b> Prestamos el 101 a Ana Torres y el 102 a Luis Paredes.</p>
-<p><b>Paso 3.</b> Intentamos prestar otra vez el 101: el programa lo rechaza al instante.</p>
-<p><b>Paso 4.</b> Devolvemos el 102 con daño, y pasa solo a mantenimiento.</p>
-<p><b>Paso 5.</b> En el menú 5, opción 6, generamos los cuatro reportes de una vez.</p>
-<p><b>Paso 6.</b> Salimos con 0 y volvemos a abrir el programa: los datos siguen ahí.</p>
-<p><b>Paso 7.</b> Abrimos Prestamos_Pendientes.txt, que muestra el 101 prestado a Ana Torres, y Reporte_Mantenimiento.txt, que muestra el 102.</p>
-<span class="acc">Volver a la presentación con <kbd>Alt</kbd>+<kbd>Tab</kbd> y pasar a la diapositiva 11.</span>
+  <span class="acc"><kbd>Alt</kbd>+<kbd>Tab</kbd> a <code>LabControl.exe</code> (limpio con <code>RESET_DEMO.bat</code>). Narrar cada paso mientras se teclea.</span>
+  <ol>
+    <li><b>Validación y registro (<code>1→1</code> y <code>2→1</code>):</b> «Primero pruebo escribir <code>abc</code> donde pide un código: como ven, el sistema lo rechaza sin colgarse ni entrar en bucle. Ahora registro tres equipos —<b>101, 102, 103</b>— y dos estudiantes: <b>202501</b> y <b>202502</b>.»</li>
+    <li><b>Préstamo y control de conflictos (<code>3→1</code>):</b> «Presto el 101 a Ana y el 102 a Luis. Si intento prestar el 101 otra vez, responde de inmediato <b>«Equipo no disponible»</b>, evitando préstamos duplicados.»</li>
+    <li><b>Devolución con daño y reportes (<code>3→2</code> y <code>5→6</code>):</b> «Devuelvo el 102 marcando <b>con daño</b>: automáticamente pasa a <i>En mantenimiento</i>. Desde el módulo 5, opción 6, exporto los cuatro reportes <code>.txt</code> de una sola vez.»</li>
+    <li><b>Prueba de persistencia (<code>0</code> → reabrir → <code>1→2</code>):</b> «Cierro el programa con <code>0</code> y lo vuelvo a abrir: aparece <b>«Datos recuperados correctamente»</b> con el inventario y estados intactos. Y al abrir <code>Prestamos_Pendientes.txt</code>, confirma en disco el equipo 101 prestado a Ana.»</li>
+  </ol>
+  <p class="meta"><i>Comodín si el profesor pide CRUD extra en vivo:</i> <code>1→3</code> listar disponibles · <code>1→4</code> consultar 101 · <code>1→5</code> modificar nombre · <code>1→6</code> intentar borrar 101 (bloqueado por historial).</p>
 </div>
 
-<h3>Diapositiva 11 · Conclusiones <span class="meta">(40 s)</span></h3>
+<h3>Diapositiva 11 · Conclusiones y cierre <span class="meta">(30 s)</span></h3>
 <div class="speech">
-<p>Para cerrar: el programa tiene 509 líneas de código, cuatro clases, siete archivos de texto y cinco módulos. Con esto logramos tres cosas.</p>
-<p>Primero, trazabilidad: como el inventario, los estudiantes, los préstamos y el mantenimiento están en un solo programa, se evitan los extravíos y que se preste un equipo dañado por descuido. Segundo, un diseño orientado a objetos claro, con composición y asociación y sin herencia innecesaria. Y tercero, confiabilidad: se validan las entradas, se guarda después de cada operación y el programa detecta archivos incompletos o alterados.</p>
-<p>Muchas gracias por su atención. Quedamos atentos a sus preguntas.</p>
+  <span class="acc"><kbd>Alt</kbd>+<kbd>Tab</kbd> de vuelta a la presentación → Diapositiva 11.</span>
+  <p>Para cerrar: en <b>509 líneas de C++17 estándar</b>, organizadas en <b>4 clases</b>, <b>5 módulos</b> y <b>7 archivos TXT</b>, cumplimos tres metas claras: <b>trazabilidad real</b> de cada equipo y préstamo, <b>diseño POO limpio</b> basado en composición y asociación sin forzar herencias innecesarias, y <b>confiabilidad en ejecución</b> con validación estricta y protección ante archivos faltantes.</p>
+  <p>Además, al estar modularizado, escalar el sistema a futuro —agregando fechas de devolución, roles o SQLite— solo requeriría cambiar la capa de persistencia sin tocar nuestras clases entidad. Muchas gracias por su atención; quedamos atentos a sus preguntas.</p>
 </div>
 
-<h3>Si te preguntan (Sebastián)</h3>
-<div class="qa"><b>¿Cómo comprobaron que funciona?</b><br>Con seis casos de prueba: compilación sin warnings, entradas inválidas y duplicadas, préstamo de un equipo ocupado, devolución con daño, persistencia al reiniciar y archivo faltante. Además de la demostración en consola.</div>
-<div class="qa"><b>¿Qué significa «disponibilidad 33,3 %»?</b><br>Es el porcentaje de equipos en estado disponible: de los 3 equipos de la demo, solo 1 está disponible.</div>
+<!-- ============ PREGUNTAS ============ -->
+<h2>Respuestas relámpago (10 s c/u)</h2>
+<div class="qa"><b>¿Por qué sin herencia?</b> No existe relación «es un» entre las 4 clases; composición y asociación modelan fielmente el dominio.</div>
+<div class="qa"><b>¿Por qué códigos y no punteros?</b> <code>std::vector::push_back()</code> puede reubicar memoria e invalidar punteros; además los IDs se serializan directo a <code>.txt</code>.</div>
+<div class="qa"><b>¿Por qué <code>getline</code> y no <code>cin &gt;&gt;</code>?</b> <code>cin &gt;&gt;</code> entra en error con letras y deja basura en el buffer; con <code>getline</code> validamos dígito a dígito.</div>
+<div class="qa"><b>¿Por qué <code>ostream&amp;</code> en <code>reporte()</code>?</b> Polimorfismo de streams: una misma función imprime en pantalla (<code>cout</code>) y exporta a archivo (<code>ofstream</code>).</div>
+<div class="qa"><b>¿Por qué TXT / <code>vector</code> y no base de datos?</b> Portabilidad en C++17 estándar sin dependencias y microsegundos para un laboratorio universitario; el diseño encapsulado permite migrar luego a SQLite sin tocar las entidades.</div>
 
-<h2>Antes de exponer</h2>
-<div class="note">
-  <b>Datos que se dicen en voz alta:</b> las 509 líneas corresponden a <code>LabControl_2.cpp</code> (comprobado), y los 7 archivos son 3 de datos y 4 de reportes. Si cambian el código antes de exponer, actualicen esos números en la diapositiva 11 (<code>data/reports-data.js</code>) y en este guion.
 </div>
-<ul>
-  <li>Ensayen al menos dos veces completas, con cronómetro y pasando las diapositivas de verdad.</li>
-  <li>Cada uno debe poder explicar con sus palabras las clases, los estados y la persistencia: el profesor puede preguntarle a cualquiera.</li>
-  <li>No lean las diapositivas. Miren al profesor y usen la pantalla solo para señalar.</li>
-  <li>Si algo falla en la demo, sigan con calma: abrir de nuevo el programa y repetir el paso casi siempre lo resuelve.</li>
-</ul>
-
 </body>
 </html>

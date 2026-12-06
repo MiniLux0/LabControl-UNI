@@ -26,7 +26,7 @@ window.App = (() => {
       </div>`).join("");
 
     document.getElementById("heroRoster").innerHTML =
-      `<div class="roster-title">Equipo de exposición</div>` +
+      `<div class="roster-title"><span>Equipo de exposición</span><span>4 bloques</span></div>` +
       window.APP_DATA.team.map((m) => `
         <div class="roster-card" style="--c-accent:${m.accent};" onclick="DeckEngine.goSlide(${m.startSlideIndex})">
           <div class="rc-top"><span>${m.block}</span><span>${m.slidesLabel}</span></div>
@@ -40,10 +40,10 @@ window.App = (() => {
     list.innerHTML = window.APP_DATA.modules.map((m, idx) => `
       <div class="term-opt ${idx === 0 ? "active" : ""}" onclick="App.selectModule(${idx}, this)">
         <span>${m.menuLabel}</span>
-        <span style="color:#64748B;">${m.badge}</span>
+        <span class="term-badge">${m.badge}</span>
       </div>`).join("") + `
-      <div class="term-opt" style="opacity:0.65; cursor:default;"><span>6. Guardar datos</span><span style="color:#64748B;">guardarDatos()</span></div>
-      <div class="term-opt" style="opacity:0.65; cursor:default;"><span>0. Salir</span><span style="color:#64748B;">Fin seguro</span></div>`;
+      <div class="term-opt term-opt-muted"><span>6. Guardar datos</span><span class="term-badge">guardarDatos()</span></div>
+      <div class="term-opt term-opt-muted"><span>0. Salir</span><span class="term-badge">Fin seguro</span></div>`;
     selectModule(0);
   }
 
@@ -66,9 +66,14 @@ window.App = (() => {
 
   function renderPooClasses() {
     document.getElementById("pooGrid").innerHTML = window.APP_DATA.pooClasses.map((c, idx) => `
-      <div class="gcard stagger s${idx + 1}" style="--c-accent:${c.accent};">
-        <h3><span style="color:${c.accent};">${window.Icons.svg(c.icon, 20)}</span> ${c.name} <span style="font-size:13px; color:${c.accent}; font-weight:500; font-family:var(--font-sans);">${c.stereotype}</span></h3>
-        <ul>${c.items.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join("")}</ul>
+      <div class="poo-plate stagger s${idx + 1}" style="--c-accent:${c.accent};">
+        <div class="poo-head">
+          <span class="poo-name"><span style="color:${c.accent};">${window.Icons.svg(c.icon, 18)}</span> ${c.name}</span>
+          <span class="poo-stereo">${c.stereotype}</span>
+        </div>
+        <div class="poo-body">
+          <ul>${c.items.map(([k, v]) => `<li><strong>${k}</strong> ${v}</li>`).join("")}</ul>
+        </div>
       </div>`).join("");
   }
 
@@ -93,7 +98,7 @@ window.App = (() => {
     const sn = window.APP_DATA.codeSnippets[curCodeIdx];
     window.DeckEngine.openModal(
       sn.title,
-      `<div class="focus-card-clone" style="background:#070D19;color:#E2E8F0;"><pre class="code-pre" style="overflow:visible;">${window.PersistenceSim.highlightCpp(sn.code)}</pre></div>`
+      `<div class="focus-card-clone"><pre class="code-pre" style="overflow:visible;">${window.PersistenceSim.highlightCpp(sn.code)}</pre></div>`
     );
   }
 
@@ -123,7 +128,7 @@ window.App = (() => {
     const rep = window.APP_DATA.reports[curReportIdx];
     window.DeckEngine.openModal(
       `Reporte Real Verificado — ${rep.filename}`,
-      `<div class="focus-card-clone" style="background:#070D19;color:#E2E8F0;"><pre class="code-pre" style="overflow:visible;">${rep.content}</pre></div>`
+      `<div class="focus-card-clone"><pre class="code-pre" style="overflow:visible;">${rep.content}</pre></div>`
     );
   }
 
@@ -131,8 +136,8 @@ window.App = (() => {
     const top4 = window.APP_DATA.demoSteps.slice(0, 4);
     const bot3 = window.APP_DATA.demoSteps.slice(4);
     const tpl = (s) => `
-      <div class="demo-step">
-        <span class="sub-chip" style="align-self:flex-start; color:${s.color}; border-color:${s.color};">${s.num}</span>
+      <div class="demo-step" style="--c-accent:${s.color};">
+        <div class="demo-step-num"><span>${s.num}</span></div>
         <h4>${s.title}</h4>
         <p>${s.desc}</p>
         <div class="step-keys">${s.keys}</div>
@@ -143,10 +148,10 @@ window.App = (() => {
 
   function renderClosing() {
     document.getElementById("kpiGrid").innerHTML = window.APP_DATA.kpis.map((k) => `
-      <div class="gcard" style="--c-accent:${k.color}; text-align:center;">
-        <div class="kpi-counter" data-target="${k.target}" data-suffix="${k.suffix}" style="font-family:var(--font-display); font-size:calc(48px * var(--scale)); font-weight:700; line-height:1.1; color:${k.color};">0</div>
-        <strong>${k.label}</strong>
-        <p>${k.sub}</p>
+      <div class="kpi-cell" style="--c-accent:${k.color};">
+        <div class="kpi-counter" data-target="${k.target}" data-suffix="${k.suffix}">0</div>
+        <strong class="kpi-label">${k.label}</strong>
+        <p class="kpi-sub">${k.sub}</p>
       </div>`).join("");
 
     const t = window.APP_DATA.team;

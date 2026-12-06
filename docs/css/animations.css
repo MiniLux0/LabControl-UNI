@@ -1,58 +1,74 @@
 /* ==========================================================================
-   ANIMATIONS v2 — Movimiento sobrio
+   ANIMATIONS — Movimiento sobrio y calibrado (cero destellos neón)
    ========================================================================== */
-.hud-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* Sello institucional cuadrado UNI en HUD (reemplaza punto neón) */
+.hud-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-7px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(3px); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
 }
 
-/* Entrada escalonada: solo deslizamiento corto + fade */
-.slide .stagger { opacity: 0; transform: translateY(14px); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); }
-.slide.active .stagger { opacity: 1; transform: none; }
-.slide.active .stagger.s1 { transition-delay: 0.04s; }
-.slide.active .stagger.s2 { transition-delay: 0.10s; }
-.slide.active .stagger.s3 { transition-delay: 0.16s; }
-.slide.active .stagger.s4 { transition-delay: 0.22s; }
-.slide.active .stagger.s5 { transition-delay: 0.28s; }
+/* Entrada limpia de contenido sin rebotes genéricos */
+.slide .stagger {
+  opacity: 0;
+  transition: opacity 0.24s var(--ease);
+}
+.slide.active .stagger {
+  opacity: 1;
+}
+.slide.active .stagger.s1 { transition-delay: 0.02s; }
+.slide.active .stagger.s2 { transition-delay: 0.06s; }
+.slide.active .stagger.s3 { transition-delay: 0.10s; }
+.slide.active .stagger.s4 { transition-delay: 0.14s; }
+.slide.active .stagger.s5 { transition-delay: 0.18s; }
 
-/* Cascada letra por letra en portada + reflejo verde sutil */
-.slide .hero-h1.stagger { opacity: 1; transform: none; transition: none; }
-.slide:not(.active) .hero-char { opacity: 0; transform: translateY(120%); }
+/* Único momento coreografiado: despliegue tipográfico rápido de portada */
+.slide .hero-h1.stagger { opacity: 1; transition: none; }
+.slide:not(.active) .hero-char { opacity: 0; transform: translateY(40%); }
 .slide.active .hero-char {
-  animation:
-    heroCharIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) calc(60ms + var(--i) * 38ms) both,
-    heroCharSheen 6.8s ease-in-out calc(2.2s + var(--i) * 55ms) infinite;
-}
-.slide.active .hero-line-accent .hero-char {
-  animation:
-    heroCharIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) calc(60ms + var(--i) * 38ms) both,
-    heroCharSheenAccent 6.8s ease-in-out calc(2.2s + var(--i) * 55ms) infinite;
+  animation: heroCharIn 0.36s var(--ease) calc(20ms + var(--i) * 18ms) both;
 }
 
 @keyframes heroCharIn {
-  from { opacity: 0; transform: translateY(120%); }
+  from { opacity: 0; transform: translateY(40%); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes heroCharSheen {
-  0%, 8%, 22%, 100% { color: #F8FAFC; text-shadow: none; }
-  14% { color: #BBF7D0; text-shadow: 0 0 24px rgba(34, 197, 94, 0.42); }
-}
-@keyframes heroCharSheenAccent {
-  0%, 8%, 22%, 100% { color: #4ADE80; text-shadow: none; }
-  14% { color: #ECFDF5; text-shadow: 0 0 26px rgba(74, 222, 128, 0.6); }
-}
 
-/* Flujos SVG */
-.flow-edge { stroke-dasharray: 8 6; animation: dashFlow 1.15s linear infinite; opacity: 0.4; transition: opacity 0.28s, stroke-width 0.28s; }
-.flow-edge.lit { opacity: 1; stroke-width: 3.4; }
-@keyframes dashFlow { to { stroke-dashoffset: -28; } }
+/* Flujos SVG calibrados */
+.flow-edge {
+  stroke-dasharray: 6 5;
+  animation: dashFlow 1.4s linear infinite;
+  opacity: 0.48;
+  transition: opacity 0.22s ease, stroke-width 0.22s ease;
+}
+.flow-edge.lit {
+  opacity: 1;
+  stroke-width: 3.2;
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -22; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

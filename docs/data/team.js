@@ -5,7 +5,7 @@ window.APP_DATA.project = {
   subtitle: "Programa en C++ para controlar el inventario, los préstamos y el mantenimiento de los equipos de un laboratorio.",
   course: "Fundamentos de Programación · C++ Orientado a Objetos",
   university: "Universidad Nacional de Ingeniería (UNI)",
-  umlAsset: "assets/UML_LabControl_UNI_Mejorado.svg",
+  umlAsset: "assets/UML_LabControl_UNI.svg",
   stats: [
     { value: "4 Clases", label: "Composición y asociación" },
     { value: "7 Archivos", label: "3 TXT y 4 reportes" },
