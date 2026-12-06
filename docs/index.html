@@ -281,43 +281,27 @@
       </div>
     </section>
 
-    <!-- 07 · UML 2.5 CON PAN, RUEDA DE ZOOM Y CÁMARAS RÁPIDAS -->
-    <section class="slide">
-      <div class="s-head">
+    <!-- 07 · DIAGRAMA UML INTERACTIVO -->
+    <section class="slide slide-uml">
+      <div class="s-head s-head-uml">
         <div>
           <div class="s-kicker">UML</div>
           <h2 class="s-title">Diagrama de clases</h2>
-          <div class="s-sub">Coincide con el código C++ del proyecto. Se acerca con la rueda del mouse y se mueve arrastrando</div>
+          <div class="s-sub">4 clases · 3 composiciones (<code>1 ◆ 0..*</code>) · 2 asociaciones · Rueda, arrastre o teclas <code>0–5</code></div>
         </div>
-      </div>
+        <div class="uml-presets" id="umlPresetsBar"></div>
       </div>
       <div class="uml-workspace">
         <div class="uml-viewer stagger s1" id="umlViewer">
-          <img id="umlImg" alt="Diagrama de clases UML 2.5 de LABCONTROL UNI" />
+          <img id="umlImg" alt="Diagrama de clases UML de LABCONTROL UNI" />
           <div class="uml-focus-ring" id="umlRing" aria-hidden="true"></div>
           <div class="uml-controls">
-            <button onclick="UmlViewport.zoomStep(0.8)" aria-label="Alejar UML">− Alejar</button>
-            <button onclick="UmlViewport.focus('all')" aria-label="Restablecer vista UML">Restablecer</button>
-            <button onclick="UmlViewport.zoomStep(1.25)" aria-label="Acercar UML">+ Acercar</button>
+            <button onclick="UmlViewport.zoomStep(0.8)" aria-label="Alejar UML" title="Alejar (−)">−</button>
+            <button onclick="UmlViewport.focus('all')" aria-label="Restablecer vista UML" title="Restablecer (0)">100%</button>
+            <button onclick="UmlViewport.zoomStep(1.25)" aria-label="Acercar UML" title="Acercar (+)">+</button>
             <button style="background:var(--accent); color:var(--on-accent);" onclick="UmlViewport.openFullscreen()">
               <span data-icon="maximize" data-size="13"></span> Pantalla completa
             </button>
-          </div>
-        </div>
-        <div class="gcard stagger s2" style="--c-accent:var(--accent); justify-content:space-between;">
-          <div>
-            <h3><span style="color:var(--accent);" data-icon="search" data-size="20"></span> Ir a una clase</h3>
-            <p style="margin:6px 0 12px; font-size:var(--fs-small);">Acerca el diagrama a la clase que elijas:</p>
-            <div class="uml-presets" id="umlPresetsBar"></div>
-          </div>
-          <div style="border-top:1px solid var(--border); padding-top:12px;">
-            <h3 style="margin-bottom:8px;"><span style="color:var(--accent);" data-icon="checkCircle" data-size="20"></span> Qué muestra</h3>
-            <ul>
-              <li><strong>4 clases</strong> con atributos y métodos privados (<code>-</code>) y públicos (<code>+</code>).</li>
-              <li><strong>3 composiciones</strong> (1 ◆ 0..*): <code>administra</code>, <code>almacena</code> y <code>registra</code>.</li>
-              <li><strong>2 asociaciones</strong> (0..* → 1): por <code>codigoEquipo</code> y <code>codigoEstudiante</code>.</li>
-              <li><strong>Constructores</strong> con sus valores por defecto y una nota de diseño.</li>
-            </ul>
           </div>
         </div>
       </div>

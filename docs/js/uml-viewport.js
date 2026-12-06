@@ -205,7 +205,28 @@ window.UmlViewport = (() => {
 
     renderPresetButtons();
     img.src = window.APP_DATA.project.umlAsset;
-    inlineCam = createCamera(viewer, img, ring, 56);
+    inlineCam = createCamera(viewer, img, ring, 12);
+
+    /* Atajos rápidos en Diapositiva 7 (o en UML pantalla completa): 0..5 y +/- */
+    const zoneKeys = ["all", "lab", "equipo", "prestamo", "estudiante", "relaciones"];
+    document.addEventListener("keydown", (e) => {
+      const modalOpen = document.getElementById("focusModal").classList.contains("open");
+      const fullOpen = modalOpen && !!document.getElementById("fullUmlVp");
+      const slideActive = viewer.closest(".slide")?.classList.contains("active");
+      if (!fullOpen && (modalOpen || !slideActive)) return;
+
+      if (e.key >= "0" && e.key <= "5") {
+        const key = zoneKeys[Number(e.key)];
+        if (fullOpen) focusFull(key);
+        else focus(key);
+      } else if (e.key === "+" || e.key === "=") {
+        if (fullOpen) fullZoom(1.25);
+        else zoomStep(1.25);
+      } else if (e.key === "-") {
+        if (fullOpen) fullZoom(0.8);
+        else zoomStep(0.8);
+      }
+    });
 
     const refit = () => inlineCam.fitZone(inlineCam.state.activeZone, false);
     if (img.complete && img.naturalWidth) requestAnimationFrame(refit);

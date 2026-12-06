@@ -90,7 +90,11 @@ body::before {
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; min-height: 0; align-content: start; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; flex: 1; align-items: center; }
-.uml-workspace { display: grid; grid-template-columns: 2.1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+.uml-workspace { display: flex; flex: 1; min-height: 0; }
+.slide-uml { gap: 14px; }
+.s-head-uml { align-items: flex-end; flex-wrap: wrap; gap: 10px 18px; }
+.s-head-uml .s-sub { margin-top: 6px; }
+.s-head-uml .uml-presets { flex-shrink: 0; }
 
 /* Dock inferior */
 .dock {
