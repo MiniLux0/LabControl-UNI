@@ -1,0 +1,6 @@
+LABCONTROL UNI - INVENTARIO
+Codigo | Equipo | Estado | Total de prestamos
+101 | Osciloscopio Digital Tektronix | Prestado | 1
+102 | Multimetro Digital Fluke | En mantenimiento | 1
+103 | Fuente de Poder DC 30V | Disponible | 0
+Total de equipos: 3

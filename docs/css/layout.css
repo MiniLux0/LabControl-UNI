@@ -1,0 +1,135 @@
+/* ==========================================================================
+   LAYOUT v2 â€” Escenario a sangre, HUD mÃ­nimo, dock compacto
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+.ui-icon { display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--text-primary);
+  background: var(--bg-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fondo estÃ¡tico: un solo degradado suave, sin canvas animado */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(34, 197, 94, 0.10), transparent 60%),
+    radial-gradient(800px 480px at 100% 110%, rgba(56, 189, 248, 0.08), transparent 60%),
+    var(--bg-main);
+}
+
+.top-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.45s var(--ease);
+}
+
+/* HUD superior â€” barra fina sin caja */
+.hud-top {
+  position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 45;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 0 28px;
+}
+.hud-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.04em;
+}
+.hud-sub { font-family: var(--font-sans); font-weight: 500; font-size: 13px; color: var(--text-muted); letter-spacing: 0; }
+.hud-speaker {
+  padding: 5px 14px; border-radius: 999px;
+  background: var(--accent-soft); border: 1px solid var(--border-strong);
+  font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap;
+}
+.hud-tools { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+
+/* Escenario */
+.stage {
+  position: fixed; top: 52px; bottom: 60px; left: 0; right: 0; z-index: 10;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  padding: 12px 48px 8px;
+  display: flex; flex-direction: column; gap: 20px;
+  overflow-y: auto; overflow-x: hidden;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.16s ease, visibility 0s linear 0.16s;
+  font-size: var(--fs-body);
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto; z-index: 5;
+  transition: opacity var(--dur) var(--ease), visibility 0s;
+}
+
+.s-head { flex-shrink: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.s-kicker {
+  font-size: calc(13px * var(--scale)); font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+}
+.s-title {
+  font-family: var(--font-display); font-size: var(--fs-title); font-weight: 800;
+  line-height: 1.15; letter-spacing: -0.005em;
+}
+.s-title code { font-size: inherit; color: var(--accent-2); background: none; padding: 0; }
+.s-sub { font-size: var(--fs-small); color: var(--text-muted); margin-top: 10px; max-width: 980px; line-height: 1.5; }
+.s-sub code, .callout code, .gcard code {
+  font-family: var(--font-mono); font-size: 0.88em; color: var(--accent-2);
+  background: rgba(56, 189, 248, 0.10); padding: 1px 6px; border-radius: 5px;
+}
+
+/* Grids â€” las filas se reparten el alto disponible, las tarjetas se ajustan a su contenido */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; align-content: stretch; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; min-height: 0; align-content: start; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; flex: 1; align-items: center; }
+.uml-workspace { display: grid; grid-template-columns: 2.1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+
+/* Dock inferior */
+.dock {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 45; display: flex; align-items: center; gap: 10px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(14px);
+  border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.dots-nav { display: flex; gap: 6px; align-items: center; padding: 0 6px; }
+
+/* Modal de enfoque */
+.focus-modal {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(4, 7, 14, 0.94); backdrop-filter: blur(14px);
+  display: none; flex-direction: column; padding: 24px 40px;
+}
+.focus-modal.open { display: flex; animation: fadeIn 0.2s ease; }
+.focus-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+}
+.focus-body { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; }
+.ov-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: min(92vw, 1180px); }
+
+@media (max-width: 1024px) {
+  .hero-grid, .grid-2, .grid-3, .grid-4, .uml-workspace, .ov-grid { grid-template-columns: 1fr; }
+  .slide { padding: 12px 24px 8px; }
+  .hud-top { grid-template-columns: 1fr auto; }
+  .hud-speaker { display: none; }
+}
+
+@media print {
+  body::before, .hud-top, .dock, .top-progress, .focus-modal, .expand-btn { display: none !important; }
+  html, body { overflow: visible; height: auto; background: #FFFFFF; color: #0F172A; }
+  .stage { position: static; display: block; }
+  .slide {
+    position: relative; opacity: 1 !important; visibility: visible !important;
+    page-break-after: always; min-height: 96vh; overflow: visible;
+  }
+  .slide .stagger { opacity: 1 !important; transform: none !important; }
+}

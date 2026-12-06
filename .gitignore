@@ -1,0 +1,6 @@
+# Archivos temporales generados al probar localmente
+demo/*.txt
+codigo/modular/*.exe
+codigo/modular/*.txt
+.DS_Store
+Thumbs.db

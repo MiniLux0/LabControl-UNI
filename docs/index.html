@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABCONTROL UNI — Presentación Interactiva</title>
+
+  <!-- Tipografía local (css/fonts.css) -->
+  <link rel="stylesheet" href="css/fonts.css" />
+
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <!-- Barra HUD Superior -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="hud-dot" aria-hidden="true"></span>
+      <span id="hudBrandName">LABCONTROL UNI</span>
+      <span class="hud-sub">Programación Orientada a Objetos en C++</span>
+    </div>
+    <div class="hud-speaker" id="hudSpeaker"></div>
+    <div class="hud-tools">
+      <button class="hud-btn" onclick="DeckEngine.toggleFullscreen()" aria-label="Pantalla completa" title="Pantalla completa (F)">
+        <span data-icon="maximize" data-size="14"></span> Pantalla completa
+      </button>
+    </div>
+  </header>
+
+  <!-- Escenario Principal (11 Diapositivas Semánticas) -->
+  <main class="stage">
+
+    <!-- 01 · PORTADA -->
+    <section class="slide active">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-tag stagger s1">Fundamentos de Programación · C++ Orientado a Objetos</span>
+          <h1 class="hero-h1 stagger s2" id="heroTitle"></h1>
+          <p class="hero-lead stagger s3" id="heroSubtitle"></p>
+          <div class="hero-stats stagger s4" id="heroStats"></div>
+          <div class="hero-uni stagger s5">Universidad Nacional de Ingeniería</div>
+        </div>
+        <div class="roster-col stagger s3" id="heroRoster"></div>
+      </div>
+    </section>
+
+    <!-- 02 · PROBLEMA -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">El problema</div>
+          <h2 class="s-title">Un laboratorio que lleva el control a mano</h2>
+          <div class="s-sub">Escenario de aplicación que planteamos para el proyecto del curso</div>
+        </div>
+      </div>
+      <div class="callout stagger s1">
+        <strong>Contexto:</strong> cuando el inventario de instrumentos (osciloscopios, multímetros, fuentes) y sus préstamos se anotan en cuadernos o listas sueltas, se pierde de vista qué está disponible, quién tiene cada equipo y cuáles necesitan reparación.
+      </div>
+      <div class="grid-3">
+        <div class="gcard stagger s2" style="--c-accent:var(--amber);">
+          <h3><span style="color:var(--amber);" data-icon="alert" data-size="20"></span> Causas</h3>
+          <ul>
+            <li><strong>Registros manuales:</strong> cuadernos u hojas sueltas, sin códigos únicos que se validen.</li>
+            <li><strong>Sin estados claros:</strong> no se ve rápido si un equipo está disponible, prestado o dañado.</li>
+            <li><strong>Sin historial:</strong> es difícil saber quién usó un equipo antes de que fallara.</li>
+          </ul>
+        </div>
+        <div class="gcard stagger s3" style="--c-accent:var(--red);">
+          <h3><span style="color:var(--red);" data-icon="trendDown" data-size="20"></span> Consecuencias</h3>
+          <ul>
+            <li><strong>Tiempo perdido:</strong> se busca un equipo que funcione al empezar la práctica.</li>
+            <li><strong>Extravíos:</strong> hay préstamos activos sin un responsable claro.</li>
+            <li><strong>Mantenimiento desordenado:</strong> los equipos dañados se mezclan con los que funcionan.</li>
+          </ul>
+        </div>
+        <div class="gcard stagger s4" style="--c-accent:var(--accent);">
+          <h3><span style="color:var(--accent);" data-icon="users" data-size="20"></span> A quiénes afecta</h3>
+          <ul>
+            <li><strong>Encargado del laboratorio:</strong> más trabajo administrativo, errores de conteo y reportes lentos.</li>
+            <li><strong>Estudiantes:</strong> demoras al recibir o devolver equipos durante sus prácticas.</li>
+            <li><strong>Gestión académica:</strong> no hay datos de disponibilidad ni de los equipos más usados.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout amber stagger s5">
+        <strong>Aclaración:</strong> es un escenario propuesto para el curso; no corresponde a una auditoría de un laboratorio en particular.
+      </div>
+    </section>
+
+    <!-- 03 · OBJETIVO Y ALCANCE -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Objetivo y alcance</div>
+          <h2 class="s-title">Qué queremos lograr y hasta dónde llega</h2>
+          <div class="s-sub">Programa de consola en C++ estándar, pensado para el encargado del laboratorio</div>
+        </div>
+      </div>
+      <div class="callout stagger s1">
+        <div class="callout-label">Objetivo general</div>
+        <strong>Desarrollar un programa en C++ que registre equipos y estudiantes, controle préstamos y devoluciones, gestione el mantenimiento y genere reportes, guardando la información en archivos TXT.</strong>
+      </div>
+      <div class="grid-2">
+        <div class="gcard stagger s2" style="--c-accent:var(--accent);">
+          <h3><span style="color:var(--accent);" data-icon="checkCircle" data-size="20"></span> Solución propuesta</h3>
+          <ul>
+            <li><strong>Usuario:</strong> el encargado o técnico del laboratorio, desde un menú de consola.</li>
+            <li><strong>Sin dependencias externas:</strong> solo C++ estándar (<code>iostream</code>, <code>string</code>, <code>vector</code>, <code>fstream</code>); no necesita internet ni base de datos.</li>
+            <li><strong>Cinco procesos:</strong> inventario, alumnos, préstamos y devoluciones, mantenimiento y reportes.</li>
+            <li><strong>Aporte:</strong> se sabe qué pasó con cada equipo y se reducen los errores al validar los datos.</li>
+          </ul>
+        </div>
+        <div class="gcard stagger s3" style="--c-accent:var(--accent-2);">
+          <h3><span style="color:var(--accent-2);" data-icon="target" data-size="20"></span> Alcance</h3>
+          <ul>
+            <li><strong>Sí incluye:</strong> guardado automático en 3 archivos TXT y recuperación de los datos al reiniciar.</li>
+            <li><strong>Sí incluye:</strong> códigos numéricos únicos (mayores que 0), bloqueo al eliminar equipos con historial y detección de archivos dañados.</li>
+            <li><strong>No incluye:</strong> fechas de vencimiento, multas ni contraseñas.</li>
+            <li><strong>Importante:</strong> "préstamos pendientes" son los que siguen activos, no necesariamente vencidos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · CONSOLA INTERACTIVA Y 5 MÓDULOS -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Módulos</div>
+          <h2 class="s-title">Menú principal y módulos del programa</h2>
+          <div class="s-sub">El programa se maneja desde la consola con cinco opciones principales</div>
+        </div>
+      </div>
+      </div>
+      <div class="grid-2" style="grid-template-columns: 0.95fr 1.25fr;">
+        <div class="term-shell stagger s1">
+          <div class="term-bar">
+            <span class="tdot" style="background:#EF4444;"></span>
+            <span class="tdot" style="background:#F59E0B;"></span>
+            <span class="tdot" style="background:#22C55E;"></span>
+            <span style="margin-left:8px;">LabControl_2.exe  ·  Menú principal</span>
+          </div>
+          <div class="term-body">
+            <div style="color:#22C55E; margin-bottom:8px;">====================================<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LABCONTROL UNI<br>====================================</div>
+            <div id="consoleMenuList"></div>
+            <div style="margin-top:auto; padding-top:10px; border-top:1px solid rgba(148,163,184,0.18); color:#38BDF8;">
+              Opcion seleccionada: <strong id="termSelNum" style="color:#22C55E;">1</strong>_
+            </div>
+          </div>
+        </div>
+
+        <div class="gcard stagger s2" style="--c-accent:var(--accent-2); justify-content:space-between;">
+          
+          <div class="mod-top">
+            <span class="sub-chip" id="modMethodTag"></span>
+            <span class="mod-counter" id="modCounterTag"></span>
+          </div>
+          <h3 id="modTitle" class="mod-title"></h3>
+          <p id="modDesc"></p>
+          <div>
+            <div class="mod-label">Opciones del submenú</div>
+            <div id="modChips" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          </div>
+          <div class="callout" id="modRule"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · SIMULADOR SVG DE ESTADOS CON FOTÓN ANIMADO -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Estados</div>
+          <h2 class="s-title">Estados de un equipo y sus reglas</h2>
+          <div class="s-sub">Un equipo siempre está en uno de cuatro estados; los botones muestran cómo cambia</div>
+        </div>
+      </div>
+      </div>
+      <div class="sim-stage stagger s1">
+        <div class="svg-state-wrap">
+          <svg id="stateSvg" viewBox="0 0 1120 250">
+            <defs>
+              <marker id="arrBlue" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#3B82F6"/></marker>
+              <marker id="arrGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#22C55E"/></marker>
+              <marker id="arrAmber" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#F59E0B"/></marker>
+              <marker id="arrRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#EF4444"/></marker>
+            </defs>
+
+            <path id="e_1_2" class="flow-edge" d="M 225 112 L 308 112" stroke="#3B82F6" stroke-width="2.5" fill="none" marker-end="url(#arrBlue)"/>
+            <text x="266" y="102" fill="#60A5FA" font-size="11.5" font-weight="700" text-anchor="middle">Prestar</text>
+
+            <path id="e_2_1" class="flow-edge" d="M 308 152 L 225 152" stroke="#22C55E" stroke-width="2.5" fill="none" marker-end="url(#arrGreen)"/>
+            <text x="266" y="170" fill="#4ADE80" font-size="11.5" font-weight="700" text-anchor="middle">Sin daño</text>
+
+            <path id="e_2_3" class="flow-edge" d="M 520 132 L 600 132" stroke="#F59E0B" stroke-width="2.5" fill="none" marker-end="url(#arrAmber)"/>
+            <text x="560" y="120" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="middle">Con daño</text>
+
+            <path id="e_3_4" class="flow-edge" d="M 812 132 L 892 132" stroke="#EF4444" stroke-width="2.5" fill="none" marker-end="url(#arrRed)"/>
+            <text x="852" y="120" fill="#F87171" font-size="11.5" font-weight="700" text-anchor="middle">Irreparable</text>
+
+            <path id="e_1_3" class="flow-edge" d="M 120 76 Q 414 8 706 76" stroke="#F59E0B" stroke-width="2.4" fill="none" marker-end="url(#arrAmber)"/>
+            <text x="414" y="24" fill="#FBBF24" font-size="12" font-weight="700" text-anchor="middle">gestionarMantenimiento() [envío preventivo]</text>
+
+            <path id="e_3_1" class="flow-edge" d="M 706 188 Q 414 248 120 188" stroke="#22C55E" stroke-width="2.6" fill="none" marker-end="url(#arrGreen)"/>
+            <text x="414" y="236" fill="#4ADE80" font-size="12" font-weight="700" text-anchor="middle">gestionarMantenimiento() → Op. 1: Reparado</text>
+
+            <g class="st-box active" id="node1" style="--glow:#22C55E;" onclick="StateSimulator.setDirect(1)">
+              <rect x="20" y="78" width="202" height="106" rx="14" fill="rgba(34,197,94,0.16)" stroke="#22C55E" stroke-width="2"/>
+              <rect x="34" y="90" width="76" height="22" rx="11" fill="#15803D"/>
+              <text x="72" y="105" fill="#FFF" font-size="11" font-weight="800" text-anchor="middle">ESTADO 1</text>
+              <text x="121" y="142" fill="currentColor" font-size="19" font-weight="900" text-anchor="middle">Disponible</text>
+              <text x="121" y="165" fill="#94A3B8" font-size="11.5" text-anchor="middle">Apto para préstamo</text>
+            </g>
+            <g class="st-box" id="node2" style="--glow:#3B82F6;" onclick="StateSimulator.setDirect(2)">
+              <rect x="314" y="78" width="202" height="106" rx="14" fill="rgba(59,130,246,0.14)" stroke="#3B82F6" stroke-width="2"/>
+              <rect x="328" y="90" width="76" height="22" rx="11" fill="#1D4ED8"/>
+              <text x="366" y="105" fill="#FFF" font-size="11" font-weight="800" text-anchor="middle">ESTADO 2</text>
+              <text x="415" y="142" fill="currentColor" font-size="19" font-weight="900" text-anchor="middle">Prestado</text>
+              <text x="415" y="165" fill="#94A3B8" font-size="11.5" text-anchor="middle">Bloquea mant. y préstamo</text>
+            </g>
+            <g class="st-box" id="node3" style="--glow:#F59E0B;" onclick="StateSimulator.setDirect(3)">
+              <rect x="606" y="78" width="202" height="106" rx="14" fill="rgba(245,158,11,0.15)" stroke="#F59E0B" stroke-width="2"/>
+              <rect x="620" y="90" width="76" height="22" rx="11" fill="#D97706"/>
+              <text x="658" y="105" fill="#FFF" font-size="11" font-weight="800" text-anchor="middle">ESTADO 3</text>
+              <text x="707" y="142" fill="currentColor" font-size="17.5" font-weight="900" text-anchor="middle">En mantenimiento</text>
+              <text x="707" y="165" fill="#94A3B8" font-size="11.5" text-anchor="middle">Reparable o baja</text>
+            </g>
+            <g class="st-box" id="node4" style="--glow:#EF4444;" onclick="StateSimulator.setDirect(4)">
+              <rect x="898" y="78" width="202" height="106" rx="14" fill="rgba(239,68,68,0.14)" stroke="#EF4444" stroke-width="2"/>
+              <rect x="912" y="90" width="76" height="22" rx="11" fill="#DC2626"/>
+              <text x="950" y="105" fill="#FFF" font-size="11" font-weight="800" text-anchor="middle">ESTADO 4</text>
+              <text x="999" y="142" fill="currentColor" font-size="17.5" font-weight="900" text-anchor="middle">Fuera de servicio</text>
+              <text x="999" y="165" fill="#94A3B8" font-size="11.5" text-anchor="middle">Estado terminal</text>
+            </g>
+
+            <circle id="statePhoton" r="7.5" cx="0" cy="0" fill="#22C55E" style="opacity:0; filter:drop-shadow(0 0 10px #FFFFFF); pointer-events:none;"/>
+          </svg>
+        </div>
+        <div class="sim-btns">
+          <button class="act-btn" onclick="StateSimulator.run('prestar')"><span data-icon="play" data-size="14"></span> realizarPrestamo()</button>
+          <button class="act-btn" onclick="StateSimulator.run('dev_ok')"><span data-icon="check" data-size="14"></span> devolver(sin daño)</button>
+          <button class="act-btn" onclick="StateSimulator.run('dev_danio')"><span data-icon="alert" data-size="14"></span> devolver(con daño)</button>
+          <button class="act-btn" onclick="StateSimulator.run('mant')"><span data-icon="wrench" data-size="14"></span> enviar a mant.</button>
+          <button class="act-btn" onclick="StateSimulator.run('rep')"><span data-icon="checkCircle" data-size="14"></span> Mant: Reparado</button>
+          <button class="act-btn" onclick="StateSimulator.run('baja')"><span data-icon="slash" data-size="14"></span> Mant: Irreparable</button>
+          <button class="act-btn" onclick="StateSimulator.run('reset')"><span data-icon="rotateCcw" data-size="14"></span> Reiniciar</button>
+        </div>
+        <div class="sim-console" id="simConsole">
+          <span>Equipo 101 · Osciloscopio · Estado actual: 1 (Disponible)</span>
+        </div>
+      </div>
+      <div class="grid-4 stagger s2">
+        <div class="gcard" style="--c-accent:var(--accent);"><h3>Códigos mayores que 0</h3><p>No se aceptan el 0 ni códigos repetidos en equipos y alumnos.</p></div>
+        <div class="gcard" style="--c-accent:var(--blue);"><h3>Se presta solo en Estado 1</h3><p>No se prestan equipos ya prestados, en mantenimiento o dados de baja.</p></div>
+        <div class="gcard" style="--c-accent:var(--red);"><h3>Historial protegido</h3><p>No se puede eliminar un equipo que ya tiene préstamos.</p></div>
+        <div class="gcard" style="--c-accent:var(--amber);"><h3>Entradas validadas</h3><p><code>leerEntero()</code> revisa cada dígito con <code>getline</code>.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 · DISEÑO POO (HIDRATADO DESDE data/modules.js) -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Diseño</div>
+          <h2 class="s-title">Diseño orientado a objetos: 4 clases</h2>
+          <div class="s-sub">Atributos privados, constructores con valores por defecto y una clase que coordina al resto</div>
+        </div>
+      </div>
+      </div>
+      <div class="grid-2" id="pooGrid"></div>
+      <div class="callout amber stagger s5">
+        <strong>Decisiones de diseño.</strong>
+        <strong>Composición:</strong> <code>Laboratorio</code> guarda los objetos por valor dentro de sus vectores.
+        <strong>Asociación por código:</strong> <code>Prestamo</code> guarda códigos y no punteros, porque el <code>vector</code> puede mover su memoria con <code>push_back()</code>.
+        <strong>Sin herencia:</strong> ninguna clase es un tipo de otra, así que no hacía falta.
+      </div>
+    </section>
+
+    <!-- 07 · UML 2.5 CON PAN, RUEDA DE ZOOM Y CÁMARAS RÁPIDAS -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">UML</div>
+          <h2 class="s-title">Diagrama de clases</h2>
+          <div class="s-sub">Coincide con el código C++ del proyecto. Se acerca con la rueda del mouse y se mueve arrastrando</div>
+        </div>
+      </div>
+      </div>
+      <div class="uml-workspace">
+        <div class="uml-viewer stagger s1" id="umlViewer">
+          <img id="umlImg" alt="Diagrama de clases UML 2.5 de LABCONTROL UNI" />
+          <div class="uml-focus-ring" id="umlRing" aria-hidden="true"></div>
+          <div class="uml-controls">
+            <button onclick="UmlViewport.zoomStep(0.8)" aria-label="Alejar UML">− Alejar</button>
+            <button onclick="UmlViewport.focus('all')" aria-label="Restablecer vista UML">Restablecer</button>
+            <button onclick="UmlViewport.zoomStep(1.25)" aria-label="Acercar UML">+ Acercar</button>
+            <button style="background:var(--accent); color:var(--on-accent);" onclick="UmlViewport.openFullscreen()">
+              <span data-icon="maximize" data-size="13"></span> Pantalla completa
+            </button>
+          </div>
+        </div>
+        <div class="gcard stagger s2" style="--c-accent:var(--accent); justify-content:space-between;">
+          <div>
+            <h3><span style="color:var(--accent);" data-icon="search" data-size="20"></span> Ir a una clase</h3>
+            <p style="margin:6px 0 12px; font-size:var(--fs-small);">Acerca el diagrama a la clase que elijas:</p>
+            <div class="uml-presets" id="umlPresetsBar"></div>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:12px;">
+            <h3 style="margin-bottom:8px;"><span style="color:var(--accent);" data-icon="checkCircle" data-size="20"></span> Qué muestra</h3>
+            <ul>
+              <li><strong>4 clases</strong> con atributos y métodos privados (<code>-</code>) y públicos (<code>+</code>).</li>
+              <li><strong>3 composiciones</strong> (1 ◆ 0..*): <code>administra</code>, <code>almacena</code> y <code>registra</code>.</li>
+              <li><strong>2 asociaciones</strong> (0..* → 1): por <code>codigoEquipo</code> y <code>codigoEstudiante</code>.</li>
+              <li><strong>Constructores</strong> con sus valores por defecto y una nota de diseño.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · PERSISTENCIA ANIMADA Y CÓDIGO C++ -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Persistencia</div>
+          <h2 class="s-title">Persistencia con <code>fstream</code></h2>
+          <div class="s-sub">Los datos se guardan en archivos TXT y se verifican cada vez que se abre el programa</div>
+        </div>
+        <button class="hud-btn btn-outline" id="btnCorruptSim" onclick="PersistenceSim.toggleCorrupt()">
+          <span data-icon="shield" data-size="14"></span> Simular archivo faltante
+        </button>
+      </div>
+
+      <div class="gcard stagger s1" style="padding:14px 20px; flex:0 0 auto;">
+        <svg viewBox="0 0 1120 128" style="width:100%; height:auto; display:block;">
+          <defs>
+            <marker id="mGreen" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#22C55E"/></marker>
+            <marker id="mBlue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#38BDF8"/></marker>
+          </defs>
+          <rect id="pBoxLeft" x="14" y="10" width="290" height="108" rx="12" fill="rgba(34,197,94,0.10)" stroke="#22C55E" stroke-width="2"/>
+          <text x="159" y="34" fill="#22C55E" font-size="13.5" font-weight="800" text-anchor="middle">3 ARCHIVOS PERSISTENCIA (TXT)</text>
+          <text x="159" y="58" fill="currentColor" font-size="12.5" font-family="JetBrains Mono, Consolas" text-anchor="middle">equipos.txt · estudiantes.txt</text>
+          <text id="pBoxLeftLine2" x="159" y="80" fill="currentColor" font-size="12.5" font-family="JetBrains Mono, Consolas" text-anchor="middle">prestamos.txt</text>
+          <text id="pBoxLeftStatus" x="159" y="104" fill="#22C55E" font-size="11.5" font-weight="700" text-anchor="middle">OK: 3/3 archivos íntegros</text>
+
+          <path id="pArrLoad" class="flow-edge lit" d="M 312 46 L 406 46" stroke="#22C55E" stroke-width="2.6" fill="none" marker-end="url(#mGreen)"/>
+          <text x="359" y="31" fill="#22C55E" font-size="11" font-weight="700" text-anchor="middle">cargarDatos()</text>
+          <path class="flow-edge lit" d="M 406 84 L 312 84" stroke="#38BDF8" stroke-width="2.6" fill="none" marker-end="url(#mBlue)"/>
+          <text x="359" y="108" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle">guardarDatos()</text>
+
+          <rect id="pBoxMid" x="414" y="10" width="292" height="108" rx="12" fill="rgba(56,189,248,0.10)" stroke="#38BDF8" stroke-width="2"/>
+          <text x="560" y="34" fill="#38BDF8" font-size="13.5" font-weight="800" text-anchor="middle">MEMORIA RAM (Laboratorio)</text>
+          <text x="560" y="58" fill="currentColor" font-size="12.2" font-family="JetBrains Mono, Consolas" text-anchor="middle">vector&lt;Equipo&gt; · vector&lt;Estudiante&gt;</text>
+          <text x="560" y="80" fill="currentColor" font-size="12.2" font-family="JetBrains Mono, Consolas" text-anchor="middle">vector&lt;Prestamo&gt;</text>
+          <text id="pBoxMidStatus" x="560" y="104" fill="#22C55E" font-size="11.5" font-weight="700" text-anchor="middle">OK: validación cruzada verificada</text>
+
+          <path class="flow-edge lit" d="M 714 64 L 808 64" stroke="#38BDF8" stroke-width="2.6" fill="none" marker-end="url(#mBlue)"/>
+          <text x="761" y="48" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle">Menú 5 · Op. 6</text>
+
+          <rect x="816" y="10" width="290" height="108" rx="12" fill="rgba(129,140,248,0.12)" stroke="#818CF8" stroke-width="2"/>
+          <text x="961" y="34" fill="#818CF8" font-size="13.5" font-weight="800" text-anchor="middle">4 REPORTES EXPORTABLES</text>
+          <text x="961" y="58" fill="currentColor" font-size="12" font-family="JetBrains Mono, Consolas" text-anchor="middle">Reporte_Equipos.txt · General.txt</text>
+          <text x="961" y="80" fill="currentColor" font-size="12" font-family="JetBrains Mono, Consolas" text-anchor="middle">Prestamos_Pendientes.txt</text>
+          <text x="961" y="102" fill="currentColor" font-size="12" font-family="JetBrains Mono, Consolas" text-anchor="middle">Reporte_Mantenimiento.txt</text>
+        </svg>
+      </div>
+
+      <div class="code-card stagger s2">
+        <button class="expand-btn" onclick="App.focusCode()" aria-label="Agrandar código C++" title="Agrandar código"><span data-icon="maximize" data-size="14"></span></button>
+        <div class="code-tabs" id="codeTabsBar"></div>
+        <pre class="code-pre" id="codeDisplay"></pre>
+      </div>
+    </section>
+
+    <!-- 09 · PRUEBAS Y 4 REPORTES REALES -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Pruebas</div>
+          <h2 class="s-title">Pruebas realizadas y reportes generados</h2>
+          <div class="s-sub">Compilado con <code>g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static</code>, sin errores ni advertencias</div>
+        </div>
+      </div>
+      </div>
+      <div class="grid-2" style="grid-template-columns: 1.32fr 0.88fr;">
+        <div style="display:flex; flex-direction:column; gap:12px; min-height:0;">
+          <div class="gcard stagger s1" style="padding:10px 12px; flex:0 0 auto;">
+            <table class="test-table">
+              <thead><tr><th>Caso probado</th><th>Resultado observado</th><th>Estado</th></tr></thead>
+              <tbody id="testTableBody"></tbody>
+            </table>
+          </div>
+          <div class="code-card stagger s2">
+            <button class="expand-btn" onclick="App.focusReport()" aria-label="Agrandar reporte TXT" title="Agrandar reporte TXT"><span data-icon="maximize" data-size="14"></span></button>
+            <div class="code-tabs" id="reportTabsBar"></div>
+            <pre class="code-pre" id="reportDisplay"></pre>
+          </div>
+        </div>
+
+        <div class="gcard stagger s3" style="align-items:center; justify-content:center; text-align:center;">
+          <h3><span style="color:var(--accent);" data-icon="barChart" data-size="20"></span> Estado de los equipos tras la demo</h3>
+          <svg viewBox="0 0 240 240" width="245" height="245" style="margin:6px 0;" role="img" aria-label="Gráfica de disponibilidad: 33.3 por ciento disponible, 33.3 prestado y 33.3 en mantenimiento">
+            <circle cx="120" cy="120" r="84" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="32"/>
+            <circle cx="120" cy="120" r="84" fill="none" stroke="#22C55E" stroke-width="32" stroke-dasharray="172 528" stroke-dashoffset="0" transform="rotate(-90 120 120)"/>
+            <circle cx="120" cy="120" r="84" fill="none" stroke="#3B82F6" stroke-width="32" stroke-dasharray="172 528" stroke-dashoffset="-176" transform="rotate(-90 120 120)"/>
+            <circle cx="120" cy="120" r="84" fill="none" stroke="#F59E0B" stroke-width="32" stroke-dasharray="172 528" stroke-dashoffset="-352" transform="rotate(-90 120 120)"/>
+            <text x="120" y="114" text-anchor="middle" font-size="28" font-family="JetBrains Mono, monospace" font-weight="700" fill="currentColor">33.3%</text>
+            <text x="120" y="138" text-anchor="middle" font-size="13" fill="#94A3B8">Disponibilidad</text>
+            <text x="120" y="156" text-anchor="middle" font-size="12" fill="#64748B">(3 equipos reales)</text>
+          </svg>
+          <div style="text-align:left; width:92%; display:flex; flex-direction:column; gap:10px; font-size:calc(16px * var(--scale));">
+            <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#22C55E;margin-right:8px;"></span><strong>Disponible (103):</strong> Fuente DC 30V</div>
+            <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#3B82F6;margin-right:8px;"></span><strong>Prestado (101):</strong> Osciloscopio Tektronix</div>
+            <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F59E0B;margin-right:8px;"></span><strong>Mantenimiento (102):</strong> Multímetro Fluke</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · DEMO -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Demostración</div>
+          <h2 class="s-title">Demostración en consola</h2>
+          <div class="s-sub">Siete pasos con los datos de ejemplo del proyecto</div>
+        </div>
+      </div>
+      <div class="grid-4 stagger s1" id="demoTopGrid"></div>
+      <div class="grid-3 stagger s2" id="demoBottomGrid"></div>
+    </section>
+
+    <!-- 11 · CONCLUSIONES -->
+    <section class="slide">
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">Cierre</div>
+          <h2 class="s-title">Conclusiones</h2>
+        </div>
+      </div>
+      <div class="grid-4 stagger s1" id="kpiGrid"></div>
+      <div class="grid-3 stagger s2">
+        <div class="gcard" style="--c-accent:var(--accent);">
+          <h3><span style="color:var(--accent);" data-icon="search" data-size="20"></span> Trazabilidad</h3>
+          <p>Tener inventario, estudiantes, préstamos y mantenimiento en un solo programa evita extravíos y que se preste un equipo dañado por descuido.</p>
+        </div>
+        <div class="gcard" style="--c-accent:var(--accent-2);">
+          <h3><span style="color:var(--accent-2);" data-icon="cpu" data-size="20"></span> Diseño orientado a objetos</h3>
+          <p><code>Laboratorio</code> contiene a las demás clases (composición) y <code>Prestamo</code> las relaciona por código (asociación). No fue necesario usar herencia.</p>
+        </div>
+        <div class="gcard" style="--c-accent:var(--green);">
+          <h3><span style="color:var(--green);" data-icon="shield" data-size="20"></span> Confiabilidad</h3>
+          <p>Las entradas se validan con <code>getline</code>, los datos se guardan tras cada operación y el programa detecta archivos incompletos o alterados.</p>
+        </div>
+      </div>
+      <div class="closing stagger s3">
+        <div>
+          <div class="closing-title">Gracias por su atención</div>
+          <div class="closing-sub">Quedamos atentos a sus preguntas.</div>
+        </div>
+        <div id="closingTeam" class="closing-team"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dock de Navegación Inferior -->
+  <nav class="dock" aria-label="Navegación de diapositivas">
+    <button class="dock-btn" onclick="DeckEngine.prev()">← Anterior</button>
+    <div class="dots-nav" id="dotsNav"></div>
+    <span id="dockCount" class="dock-count">1 / 11</span>
+    <button class="dock-btn" onclick="DeckEngine.next()">Siguiente →</button>
+  </nav>
+
+  <!-- Modal Universal de Enfoque / Zoom (WCAG 2.2 AA) -->
+  <div class="focus-modal" id="focusModal" role="dialog" aria-modal="true" aria-labelledby="focusTitle" onclick="if(event.target===this) DeckEngine.closeModal()">
+    <div class="focus-bar">
+      <strong id="focusTitle" class="focus-title">Vista ampliada</strong>
+      <div id="focusExtraBtns"></div>
+    </div>
+    <div class="focus-body" id="focusBody"></div>
+  </div>
+
+  <!-- Capa de Datos (separada, cero hardcoding) -->
+  <script src="data/team.js"></script>
+  <script src="data/modules.js"></script>
+  <script src="data/uml-zones.js"></script>
+  <script src="data/code-snippets.js"></script>
+  <script src="data/reports-data.js"></script>
+  <script src="data/qa-bank.js"></script>
+
+  <!-- Motores JS Modulares -->
+  <script src="js/icons.js"></script>
+  <script src="js/deck-engine.js"></script>
+  <script src="js/state-simulator.js"></script>
+  <script src="js/uml-viewport.js"></script>
+  <script src="js/persistence-sim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

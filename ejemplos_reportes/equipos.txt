@@ -1,0 +1,7 @@
+3
+101 2
+Osciloscopio Digital Tektronix
+102 3
+Multimetro Digital Fluke
+103 1
+Fuente de Poder DC 30V

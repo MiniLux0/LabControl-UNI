@@ -1,0 +1,31 @@
+/* ==========================================================================
+   ANIMATIONS v2 — Movimiento sobrio
+   ========================================================================== */
+.hud-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+/* Entrada escalonada: solo deslizamiento corto + fade */
+.slide .stagger { opacity: 0; transform: translateY(14px); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); }
+.slide.active .stagger { opacity: 1; transform: none; }
+.slide.active .stagger.s1 { transition-delay: 0.04s; }
+.slide.active .stagger.s2 { transition-delay: 0.10s; }
+.slide.active .stagger.s3 { transition-delay: 0.16s; }
+.slide.active .stagger.s4 { transition-delay: 0.22s; }
+.slide.active .stagger.s5 { transition-delay: 0.28s; }
+
+/* Flujos SVG */
+.flow-edge { stroke-dasharray: 8 6; animation: dashFlow 1.15s linear infinite; opacity: 0.4; transition: opacity 0.28s, stroke-width 0.28s; }
+.flow-edge.lit { opacity: 1; stroke-width: 3.4; }
+@keyframes dashFlow { to { stroke-dashoffset: -28; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

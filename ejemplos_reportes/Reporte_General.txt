@@ -1,0 +1,14 @@
+LABCONTROL UNI
+
+--- REPORTE GENERAL ---
+Total de equipos: 3
+Disponibles: 1
+Prestados: 1
+En mantenimiento: 1
+Fuera de servicio: 0
+Estudiantes registrados: 2
+Prestamos realizados: 2
+Disponibilidad: 33.3333%
+Equipos mas solicitados (1 prestamos):
+101 | Osciloscopio Digital Tektronix
+102 | Multimetro Digital Fluke
