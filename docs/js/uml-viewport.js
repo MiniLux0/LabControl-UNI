@@ -7,6 +7,8 @@ window.UmlViewport = (() => {
     const state = {
       s: 1, tx: 0, ty: 0,
       baseW: 0, baseH: 0,
+      renderScale: 1,
+      crispTimer: null,
       dragging: false, startX: 0, startY: 0,
       activeZone: "all"
     };
@@ -25,16 +27,36 @@ window.UmlViewport = (() => {
         bw = vw * 0.96;
         bh = bw / ar;
       }
+      const resized = Math.abs(bw - state.baseW) > 0.5 || Math.abs(bh - state.baseH) > 0.5;
       state.baseW = bw;
       state.baseH = bh;
-      imgEl.style.width = `${bw}px`;
-      imgEl.style.height = `${bh}px`;
+      if (resized) {
+        state.renderScale = 1;
+        imgEl.style.transition = "none";
+        imgEl.style.width = `${bw.toFixed(2)}px`;
+        imgEl.style.height = `${bh.toFixed(2)}px`;
+      }
       return true;
     }
 
+    /* Re-rasteriza el SVG a su tamaño real al terminar el zoom para nitidez vectorial 100% */
+    function commitCrisp() {
+      if (!state.baseW) return;
+      state.renderScale = state.s;
+      imgEl.style.transition = "none";
+      imgEl.style.width = `${(state.baseW * state.renderScale).toFixed(2)}px`;
+      imgEl.style.height = `${(state.baseH * state.renderScale).toFixed(2)}px`;
+      imgEl.style.transform = `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, 0) scale(1)`;
+    }
+
     function render(smooth) {
-      imgEl.style.transition = smooth ? "transform 0.52s cubic-bezier(.16, 1, .3, 1)" : "none";
-      imgEl.style.transform = `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, 0) scale(${state.s.toFixed(4)})`;
+      clearTimeout(state.crispTimer);
+      const rel = state.s / state.renderScale;
+      imgEl.style.transition = smooth ? "transform 0.48s cubic-bezier(.16, 1, .3, 1)" : "none";
+      imgEl.style.transform = `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, 0) scale(${rel.toFixed(4)})`;
+      if (Math.abs(rel - 1) > 0.002) {
+        state.crispTimer = setTimeout(commitCrisp, smooth ? 500 : 120);
+      }
     }
 
     function flashRing(box) {

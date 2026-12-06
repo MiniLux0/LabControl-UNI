@@ -175,7 +175,7 @@
 .uml-full-viewport { width: 100%; height: 100%; }
 .uml-viewer:active, .uml-full-viewport:active { cursor: grabbing; }
 .uml-viewer img, .uml-full-viewport img {
-  position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform;
+  position: absolute; top: 0; left: 0; transform-origin: 0 0;
   pointer-events: none; user-select: none;
 }
 .uml-focus-ring {
