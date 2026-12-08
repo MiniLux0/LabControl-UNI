@@ -51,8 +51,8 @@ void reporte(ostream& salida) const {
   },
   {
     tab: "4. Estructura del proyecto",
-    title: "Estructura del proyecto (codigo_cpp_modular/)",
-    code: `// codigo_cpp_modular/
+    title: "Estructura del proyecto (codigo/)",
+    code: `// codigo/
 // ├── include/Validacion.h   (leerEntero, leerNombre con const string&)
 // ├── include/Equipo.h       (entidad encapsulada + getters const)
 // ├── include/Estudiante.h   (entidad encapsulada + getters const)

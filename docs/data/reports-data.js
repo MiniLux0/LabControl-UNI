@@ -54,7 +54,7 @@ Total de equipos: 3`
 ];
 
 window.APP_DATA.kpis = [
-  { target: 509, suffix: "", label: "Líneas de código", sub: "Sin errores ni warnings", color: "var(--accent)" },
+  { target: 616, suffix: "", label: "Líneas de código", sub: "6 archivos · 0 warnings", color: "var(--accent)" },
   { target: 4, suffix: " Clases", label: "Diseño con UML", sub: "Composición y asociación", color: "var(--accent-2)" },
   { target: 7, suffix: " TXT", label: "Archivos de texto", sub: "3 de datos y 4 de reportes", color: "var(--green)" },
   { target: 5, suffix: " Módulos", label: "Menú principal", sub: "Equipos, alumnos, préstamos, mantenimiento y reportes", color: "var(--amber)" }

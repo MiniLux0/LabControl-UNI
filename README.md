@@ -8,8 +8,7 @@ Proyecto del curso **Fundamentos de Programación (Programación Orientada a Obj
 | :--- | :--- |
 | **Informe Técnico (PDF)** | [`informe/Informe_Tecnico_LabControl_UNI.pdf`](informe/Informe_Tecnico_LabControl_UNI.pdf) |
 | **Presentación Interactiva Web** | [minilux0.github.io/LabControl-UNI](https://minilux0.github.io/LabControl-UNI/) |
-| **Código Fuente (archivo único)** | [`codigo/LabControl.cpp`](codigo/LabControl.cpp) |
-| **Código Fuente (por cabeceras `.h`)** | [`codigo/modular/`](codigo/modular/) |
+| **Código Fuente (C++17)** | [`codigo/`](codigo/) |
 
 ---
 
@@ -17,7 +16,7 @@ Proyecto del curso **Fundamentos de Programación (Programación Orientada a Obj
 
 En laboratorios académicos de ingeniería, el registro manual de instrumentos (osciloscopios, multímetros, fuentes de poder) genera pérdida de trazabilidad, préstamos sin responsable claro y mezcla de equipos averiados con equipos operativos.
 
-**LabControl UNI** resuelve este escenario mediante una aplicación de consola portable escrita íntegramente con la biblioteca estándar de **C++17** (`<iostream>`, `<string>`, `<vector>`, `<fstream>`), sin dependencias externas ni servidores de base de datos. Toda operación valida sus entradas, actualiza automáticamente los archivos de persistencia y permite exportar cuatro reportes en texto plano.
+**LabControl UNI** resuelve este escenario mediante una aplicación de consola portable escrita íntegramente con la biblioteca estándar de **C++17** (`<iostream>`, `<string>`, `<vector>`, `<fstream>`), sin dependencias externas ni servidores de base de datos. El código está organizado de forma modular por cabeceras (`.h`) y un punto de entrada limpio (`src/main.cpp`), valida toda entrada desde consola, persiste automáticamente en archivos `.txt` y genera cuatro reportes exportables.
 
 ---
 
@@ -27,10 +26,10 @@ El dominio se modela en **cuatro clases encapsuladas**, priorizando cohesión y 
 
 | Clase | Archivo | Responsabilidad |
 | :--- | :--- | :--- |
-| `Equipo` | [`Equipo.h`](codigo/modular/include/Equipo.h) | Entidad de instrumento (`codigo`, `nombre`, `estado` en `1..4`) con getters `const` y representación textual de estado. |
-| `Estudiante` | [`Estudiante.h`](codigo/modular/include/Estudiante.h) | Entidad de alumno autorizado (`codigo`, `nombre`). |
-| `Prestamo` | [`Prestamo.h`](codigo/modular/include/Prestamo.h) | Transacción que vincula `codigoEquipo` y `codigoEstudiante`, controla `activo` y registra si hubo daño al devolver. |
-| `Laboratorio` | [`Laboratorio.h`](codigo/modular/include/Laboratorio.h) | Controlador principal: administra los tres `std::vector`, menús interactivos, persistencia (`fstream`) y generación de reportes. |
+| `Equipo` | [`Equipo.h`](codigo/include/Equipo.h) | Entidad de instrumento (`codigo`, `nombre`, `estado` en `1..4`) con getters `const` y representación textual de estado. |
+| `Estudiante` | [`Estudiante.h`](codigo/include/Estudiante.h) | Entidad de alumno autorizado (`codigo`, `nombre`). |
+| `Prestamo` | [`Prestamo.h`](codigo/include/Prestamo.h) | Transacción que vincula `codigoEquipo` y `codigoEstudiante`, controla `activo` y registra si hubo daño al devolver. |
+| `Laboratorio` | [`Laboratorio.h`](codigo/include/Laboratorio.h) | Controlador principal: administra los tres `std::vector`, menús interactivos, persistencia (`fstream`) y generación de reportes. |
 
 **Decisiones clave de diseño:**
 - **Composición por valor (`1 ◆ 0..*`):** `Laboratorio` posee las colecciones `std::vector<Equipo>`, `std::vector<Estudiante>` y `std::vector<Prestamo>` bajo RAII (sin gestión manual de memoria).
@@ -73,7 +72,7 @@ El sistema guarda automáticamente tras cada modificación en tres archivos de t
 - `estudiantes.txt` — cantidad `N`, seguida de `<codigo>` y `<nombre>`.
 - `prestamos.txt` — cantidad `N`, seguida de `<codigoEquipo> <codigoEstudiante> <activo> <devueltoConDanio>`.
 
-Al arrancar (`main.cpp`), `Laboratorio::cargarDatos()` aplica **cinco verificaciones antes de habilitar el menú**:
+Al arrancar (`src/main.cpp`), `Laboratorio::cargarDatos()` aplica **cinco verificaciones antes de habilitar el menú**:
 1. **Existencia atómica:** arranca vacío si no existe ninguno de los 3 archivos; si falta 1 o 2, aborta.
 2. **Rango y unicidad:** códigos estrictamente positivos (`> 0`), sin duplicados, estados en `1..4` y nombres no vacíos.
 3. **Integridad referencial:** todo préstamo debe referenciar un equipo y un estudiante existentes, sin préstamos activos duplicados ni activos con daño.
@@ -91,17 +90,15 @@ Los reportes exportables (`Reporte_Equipos.txt`, `Prestamos_Pendientes.txt`, `Re
 ```text
 LabControl-UNI/
 ├── codigo/
-│   ├── LabControl.cpp                        # Todo el programa en un solo archivo (509 líneas)
-│   └── modular/
-│       ├── compilar.bat                      # Script de compilación en Windows (MinGW g++)
-│       ├── include/
-│       │   ├── Validacion.h                  # Lectura segura con std::getline (dígito a dígito)
-│       │   ├── Equipo.h                      # Clase Equipo
-│       │   ├── Estudiante.h                  # Clase Estudiante
-│       │   ├── Prestamo.h                    # Clase Prestamo
-│       │   └── Laboratorio.h                 # Controlador, menús, persistencia y reportes
-│       └── src/
-│           └── main.cpp                      # Punto de entrada (12 líneas)
+│   ├── compilar.bat                          # Script de compilación en Windows (MinGW g++)
+│   ├── include/
+│   │   ├── Validacion.h                      # Lectura segura con std::getline (dígito a dígito)
+│   │   ├── Equipo.h                          # Clase Equipo
+│   │   ├── Estudiante.h                      # Clase Estudiante
+│   │   ├── Prestamo.h                        # Clase Prestamo
+│   │   └── Laboratorio.h                     # Controlador, menús, persistencia y reportes
+│   └── src/
+│       └── main.cpp                          # Punto de entrada (12 líneas)
 ├── informe/
 │   └── Informe_Tecnico_LabControl_UNI.pdf    # Informe técnico completo del proyecto (7 páginas A4)
 └── docs/                                     # Presentación interactiva web (HTML/CSS/JS offline)
@@ -115,19 +112,13 @@ LabControl-UNI/
 
 Verificado con **GCC / MinGW-w64 (`g++ 15.2.0`)** con banderas estrictas (`0` errores y `0` advertencias):
 
-### Por cabeceras `.h` (`codigo/modular/`)
 ```bash
-cd codigo/modular
+cd codigo
 g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static -Iinclude src/main.cpp -o LabControl.exe
 ./LabControl.exe
 ```
-En Windows también puede ejecutarse [`codigo/modular/compilar.bat`](codigo/modular/compilar.bat).
 
-### En un solo archivo (`codigo/LabControl.cpp`)
-```bash
-g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static codigo/LabControl.cpp -o LabControl.exe
-./LabControl.exe
-```
+En Windows también puede compilarse directamente ejecutando [`codigo/compilar.bat`](codigo/compilar.bat).
 
 ### Presentación interactiva
 Puede abrirse en línea en [minilux0.github.io/LabControl-UNI](https://minilux0.github.io/LabControl-UNI/) o localmente abriendo [`docs/index.html`](docs/index.html) en cualquier navegador moderno (funciona completamente sin conexión).
