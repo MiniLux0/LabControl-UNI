@@ -8,8 +8,8 @@ Proyecto del curso **Fundamentos de Programación (Programación Orientada a Obj
 | :--- | :--- |
 | **Informe Técnico (PDF)** | [`informe/Informe_Tecnico_LabControl_UNI.pdf`](informe/Informe_Tecnico_LabControl_UNI.pdf) |
 | **Presentación Interactiva Web** | [minilux0.github.io/LabControl-UNI](https://minilux0.github.io/LabControl-UNI/) |
-| **Código Fuente (Monolítico)** | [`codigo/LabControl.cpp`](codigo/LabControl.cpp) |
-| **Código Fuente (Modular)** | [`codigo/modular/`](codigo/modular/) |
+| **Código Fuente (archivo único)** | [`codigo/LabControl.cpp`](codigo/LabControl.cpp) |
+| **Código Fuente (por cabeceras `.h`)** | [`codigo/modular/`](codigo/modular/) |
 
 ---
 
@@ -25,7 +25,7 @@ En laboratorios académicos de ingeniería, el registro manual de instrumentos (
 
 El dominio se modela en **cuatro clases encapsuladas**, priorizando cohesión y estabilidad de memoria:
 
-| Clase | Archivo (modular) | Responsabilidad |
+| Clase | Archivo | Responsabilidad |
 | :--- | :--- | :--- |
 | `Equipo` | [`Equipo.h`](codigo/modular/include/Equipo.h) | Entidad de instrumento (`codigo`, `nombre`, `estado` en `1..4`) con getters `const` y representación textual de estado. |
 | `Estudiante` | [`Estudiante.h`](codigo/modular/include/Estudiante.h) | Entidad de alumno autorizado (`codigo`, `nombre`). |
@@ -91,7 +91,7 @@ Los reportes exportables (`Reporte_Equipos.txt`, `Prestamos_Pendientes.txt`, `Re
 ```text
 LabControl-UNI/
 ├── codigo/
-│   ├── LabControl.cpp                        # Implementación consolidada en un solo archivo (509 líneas)
+│   ├── LabControl.cpp                        # Todo el programa en un solo archivo (509 líneas)
 │   └── modular/
 │       ├── compilar.bat                      # Script de compilación en Windows (MinGW g++)
 │       ├── include/
@@ -115,7 +115,7 @@ LabControl-UNI/
 
 Verificado con **GCC / MinGW-w64 (`g++ 15.2.0`)** con banderas estrictas (`0` errores y `0` advertencias):
 
-### Versión modular (recomendada)
+### Por cabeceras `.h` (`codigo/modular/`)
 ```bash
 cd codigo/modular
 g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static -Iinclude src/main.cpp -o LabControl.exe
@@ -123,7 +123,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static -Iinclude src/main.cpp -o La
 ```
 En Windows también puede ejecutarse [`codigo/modular/compilar.bat`](codigo/modular/compilar.bat).
 
-### Versión consolidada (un solo archivo)
+### En un solo archivo (`codigo/LabControl.cpp`)
 ```bash
 g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -static codigo/LabControl.cpp -o LabControl.exe
 ./LabControl.exe
