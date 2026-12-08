@@ -1,6 +1,0 @@
-LABCONTROL UNI - PRESTAMOS PENDIENTES
-
-Estudiante: Ana Torres | Codigo: 202501
-Equipo: Osciloscopio Digital Tektronix | Codigo: 101
-
-Total de prestamos pendientes: 1

@@ -313,7 +313,7 @@ window.UmlViewport = (() => {
     window.DeckEngine.openModal(
       "Diagrama de clases · Rueda para acercar · Arrastra para mover",
       `<div class="uml-full-viewport" id="fullUmlVp">
-         <img id="fullUmlImg" src="${src}" alt="UML 2.5 Fullscreen"/>
+         <img id="fullUmlImg" src="${src}" alt="Diagrama UML en pantalla completa"/>
          <div class="uml-focus-ring" id="fullUmlRing"></div>
        </div>`,
       extra

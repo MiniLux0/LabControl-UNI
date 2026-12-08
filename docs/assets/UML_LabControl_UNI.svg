@@ -2617,7 +2617,7 @@ z
     </g>
    </g>
    <g id="text_20">
-    <!-- Leyenda UML 2.5: -->
+    <!-- Leyenda UML: -->
     <g style="fill: #7c1d26" transform="translate(57.4075 922.029195) scale(0.084 -0.084)">
      <defs>
       <path id="DejaVuSans-Bold-5c" d="M 78 3500 
@@ -2662,11 +2662,7 @@ z
      <use xlink:href="#DejaVuSans-Bold-38" transform="translate(509.625 0)"/>
      <use xlink:href="#DejaVuSans-Bold-30" transform="translate(590.828125 0)"/>
      <use xlink:href="#DejaVuSans-Bold-2f" transform="translate(690.34375 0)"/>
-     <use xlink:href="#DejaVuSans-Bold-3" transform="translate(754.0625 0)"/>
-     <use xlink:href="#DejaVuSans-Bold-15" transform="translate(788.875 0)"/>
-     <use xlink:href="#DejaVuSans-Bold-11" transform="translate(858.453125 0)"/>
-     <use xlink:href="#DejaVuSans-Bold-18" transform="translate(896.4375 0)"/>
-     <use xlink:href="#DejaVuSans-Bold-1d" transform="translate(966.015625 0)"/>
+     <use xlink:href="#DejaVuSans-Bold-1d" transform="translate(754.0625 0)"/>
     </g>
    </g>
    <g id="text_21">
